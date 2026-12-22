@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.1] — 2026-12-22 (P1 Audit Fixes)
+
+### Fixed
+- **Baseline parser bugs (`scripts/run_baselines.py`):**
+  - `split_segments()` no longer splits Russian decimal commas (`75,5 г`, `12,5 г`, `45,5 г`).
+  - `parse_qty_and_grams()` strips `%` tokens before numeral extraction so fat percentages (`30%`) are never misread as unit multipliers.
+  - Compound Russian word numerals ≥20 (`двести грамм`, `сто восемьдесят`) are parsed as grams rather than multiplied by default portion grams (previously caused bogus ~48k kcal error on `eval_0776` and inflated `B2_tfidf_kb` WAPE from `26.96%` to `101.98%`).
+  - Re-ran all three offline baselines (`B0`, `B1`, `B2`); `B2` abstention threshold re-tuned strictly on `split=dev` (`0.28`).
+- **Bootstrap p-value smoothing (`scripts/compare_runs.py`):** added Phipson–Smyth `+1` smoothing `(k + 1) / (n_boot + 1)` to both `paired_bootstrap_diff` and pairwise WAPE bootstrap so finite-sample p-values never report `0.0000`.
+- **Cow milk density consistency (`eval_0721`, `eval_0746`, `eval_0747`):** unified explicit `мл` cow-milk eval queries to `1.03 g/ml` (matching `eval_0736` / `dens_008`), recomputed macros/totals/tolerances across JSONL splits and CSV, and documented `household_units` rounded `1.0 g/ml` retail convention.
+- **`salmon_baked` cooking state:** aligned `salmon_baked.cooking_state` from `grilled` to `baked` in `foods_kb` (JSONL/CSV), 16 `nl_food_log_eval` items (all splits + CSV), and 12 `examples/sample_eval_prediction.jsonl` items (matching `pink/chum/coho/sockeye_salmon_baked`).
+- **Croissant completeness (`croissant.json`):** added `data/nl_food_log_eval.jsonl` and `data/raw_vs_cooked_pairs.jsonl` to `distribution`, added `nl_food_log_eval_dev` and `nl_food_log_eval_full` `cr:RecordSet` entries, added ORCID (`https://orcid.org/0009-0001-1451-4550`) on `creator.sameAs`, and added Concept DOI (`10.5281/zenodo.25530784`) alongside archived `v1.0.0` DOI (`10.5281/zenodo.25530785`).
+- **README accuracy (`README.md`):** replaced old `B2_tfidf_kb` error narrative (which blamed `5 кг масла`) with the real measured top remaining errors (recipe fractions and compound multi-word dish names).
+
 ## [1.0.0] — 2026-12-22 (P0 Release Candidate for 2026-12-24)
 
 ### Added (additive over internal v1.0.0 prototype)

@@ -50,9 +50,9 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "checksave-ru-nutrition-bench",
   "alternateName": "Check Save Russian Nutrition, Household Units and Food-Logging Benchmark",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "isLiveDataset": false,
-  "datePublished": "2026-12-24",
+  "datePublished": "2026-12-22",
   "inLanguage": [
     "ru",
     "en"
@@ -61,16 +61,18 @@
   "url": "https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench",
   "sameAs": [
     "https://github.com/slavasayver/checksave-ru-nutrition-bench",
+    "https://doi.org/10.5281/zenodo.25530784",
     "https://doi.org/10.5281/zenodo.25530785"
   ],
-  "citeAs": "@dataset{kuzmin2026checksavebench, author = {Kuzmin, Vyacheslav Sergeevich}, title = {checksave-ru-nutrition-bench: Russian Nutrition, Household Units and Food-Logging Evaluation Benchmark}, year = {2026}, version = {1.0.0}, publisher = {Hugging Face}, url = {https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench}}",
+  "citeAs": "@dataset{kuzmin2026checksavebench, author = {Kuzmin, Vyacheslav Sergeevich}, title = {checksave-ru-nutrition-bench: Russian Nutrition, Household Units and Food-Logging Evaluation Benchmark}, year = {2026}, version = {1.0.1}, publisher = {Hugging Face}, doi = {10.5281/zenodo.25530784}, url = {https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench}}",
   "description": "Validated bilingual (RU/EN) nutrition knowledge base (1,210 foods & dishes), Russian household unit conversions (1,370 rows), and 803 natural-language Russian food-logging evaluation cases with template-disjoint dev/test splits.",
   "rai:dataCollection": "Composite reference nutrition estimates curated for Check Save (MIT) with AI-assisted compilation and programmatic validation (Atwater + TR TS 022/2011). Evaluation split combines template-generated queries over foods_kb and AI-authored curated adversarial cases. Zero human dietitian annotation and zero scraped user diaries/PII.",
   "creator": {
     "@type": "sc:Person",
     "name": "Vyacheslav Sergeevich Kuzmin",
     "alternateName": "slavasayver",
-    "url": "https://slavasayver.github.io/"
+    "url": "https://slavasayver.github.io/",
+    "sameAs": "https://orcid.org/0009-0001-1451-4550"
   },
   "keywords": [
     "russian",
@@ -88,8 +90,8 @@
       "name": "data/foods_kb.jsonl",
       "contentUrl": "data/foods_kb.jsonl",
       "encodingFormat": "application/jsonlines",
-      "sha256": "e326ae753111a043d3b8cd517d29d765661c63c097ded4cef1c72a02fe8303c8",
-      "contentSize": "1052435 B"
+      "sha256": "d37fc560d1fad583adfa840ab4b1b34c6059c5de5157e689dc6889c1a758087c",
+      "contentSize": "1052433 B"
     },
     {
       "@type": "cr:FileObject",
@@ -106,8 +108,8 @@
       "name": "data/nl_food_log_eval_dev.jsonl",
       "contentUrl": "data/nl_food_log_eval_dev.jsonl",
       "encodingFormat": "application/jsonlines",
-      "sha256": "6d310c5fc1d6059707280e1ed92a3e0329fff433662ea0bd5c8d7289d3062dcf",
-      "contentSize": "245738 B"
+      "sha256": "60997dedd2d21a14a40debea5180c42b9493598d764567a028d959c133694e32",
+      "contentSize": "245795 B"
     },
     {
       "@type": "cr:FileObject",
@@ -115,8 +117,8 @@
       "name": "data/nl_food_log_eval_test.jsonl",
       "contentUrl": "data/nl_food_log_eval_test.jsonl",
       "encodingFormat": "application/jsonlines",
-      "sha256": "3911ed19634f3b308583d087579af14760bacb190654394af6e4516765eaf890",
-      "contentSize": "630857 B"
+      "sha256": "8dc4bbaba0295ca0ef9f95226defcd8fe7b484f387388bf2276e01ed37c34f19",
+      "contentSize": "630965 B"
     },
     {
       "@type": "cr:FileObject",
@@ -124,8 +126,8 @@
       "name": "data/foods_kb.csv",
       "contentUrl": "data/foods_kb.csv",
       "encodingFormat": "text/csv",
-      "sha256": "44893ac293b3ea176e30fa9d38ae6ac02e62d7e01170fcad08dc12d1ae62529f",
-      "contentSize": "394640 B"
+      "sha256": "3c0c2f12247d00f9834acf1ac59483042093ec9bc4adf2caacf377edc810fbf2",
+      "contentSize": "394638 B"
     },
     {
       "@type": "cr:FileObject",
@@ -142,8 +144,26 @@
       "name": "data/nl_food_log_eval.csv",
       "contentUrl": "data/nl_food_log_eval.csv",
       "encodingFormat": "text/csv",
-      "sha256": "0b82c9f93505e0e8a0c294c9708c4e63cd287f2806e6d9618508e12d700072c3",
-      "contentSize": "542622 B"
+      "sha256": "2419e62b38b8c14d07d4792ccf397af59547d3127ac8d0cf74163473b127c02f",
+      "contentSize": "542787 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "nl_food_log_eval_jsonl",
+      "name": "data/nl_food_log_eval.jsonl",
+      "contentUrl": "data/nl_food_log_eval.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "cf88a8bd911ce4221d8c8a2dadb6713732be4a01c51db36041067ce5fd0759a4",
+      "contentSize": "876760 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "raw_vs_cooked_pairs_jsonl",
+      "name": "data/raw_vs_cooked_pairs.jsonl",
+      "contentUrl": "data/raw_vs_cooked_pairs.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "a9c19d1f20b445b9c4739c6db585f5b616e7dac91e0647698de717efcc9fa7a6",
+      "contentSize": "21270 B"
     }
   ],
   "recordSet": [
@@ -419,6 +439,93 @@
     },
     {
       "@type": "cr:RecordSet",
+      "@id": "nl_food_log_eval_dev",
+      "key": {
+        "@id": "nl_food_log_eval_dev/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_dev/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_dev_jsonl"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_dev/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_dev_jsonl"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_dev/category",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_dev_jsonl"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_dev/expected_policy",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_dev_jsonl"
+            },
+            "extract": {
+              "column": "expected_policy"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_dev/query_ru",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_dev_jsonl"
+            },
+            "extract": {
+              "column": "query_ru"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_dev/needs_clarification",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_dev_jsonl"
+            },
+            "extract": {
+              "column": "needs_clarification"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
       "@id": "nl_food_log_eval_test",
       "key": {
         "@id": "nl_food_log_eval_test/id"
@@ -496,6 +603,93 @@
           "source": {
             "fileObject": {
               "@id": "nl_food_log_eval_test_jsonl"
+            },
+            "extract": {
+              "column": "needs_clarification"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "nl_food_log_eval_full",
+      "key": {
+        "@id": "nl_food_log_eval_full/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_full/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_jsonl"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_full/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_jsonl"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_full/category",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_jsonl"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_full/expected_policy",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_jsonl"
+            },
+            "extract": {
+              "column": "expected_policy"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_full/query_ru",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_jsonl"
+            },
+            "extract": {
+              "column": "query_ru"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_full/needs_clarification",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_jsonl"
             },
             "extract": {
               "column": "needs_clarification"

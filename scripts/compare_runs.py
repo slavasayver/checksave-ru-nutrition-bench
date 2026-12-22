@@ -15,9 +15,9 @@ def paired_bootstrap_diff(vals_a, vals_b, n_boot=2000, seed=42):
     n = len(diff)
     boots = np.array([float(np.mean(diff[rng.integers(0, n, size=n)])) for _ in range(n_boot)])
     lo, hi = np.percentile(boots, [2.5, 97.5])
-    # Two-sided bootstrap p-value around H0: delta = 0
+    # Two-sided bootstrap p-value around H0: delta = 0 with +1 Phipson-Smyth smoothing
     centered = boots - pt
-    p_val = float(np.mean(np.abs(centered) >= abs(pt)))
+    p_val = float((np.sum(np.abs(centered) >= abs(pt)) + 1) / (n_boot + 1))
     return {'delta_b_minus_a': round(pt, 3), 'ci95': [round(float(lo), 3), round(float(hi), 3)], 'p_value': round(p_val, 4), 'n': n}
 
 def main():
@@ -67,7 +67,7 @@ def main():
             idx = rng.integers(0, n, size=n)
             boots.append(float((eb[idx].sum() - ea[idx].sum()) / gk[idx].sum() * 100.0))
         lo, hi = np.percentile(boots, [2.5, 97.5])
-        pv = float(np.mean(np.abs(np.array(boots) - pt) >= abs(pt)))
+        pv = float((np.sum(np.abs(np.array(boots) - pt) >= abs(pt)) + 1) / (len(boots) + 1))
         res_wape = {'delta_b_minus_a_pct': round(pt, 3), 'ci95': [round(float(lo), 3), round(float(hi), 3)], 'p_value': round(pv, 4), 'n': n}
     else:
         res_wape = None

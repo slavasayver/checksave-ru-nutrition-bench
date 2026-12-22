@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this dataset or benchmark, please cite it using the metadata below."
 title: "checksave-ru-nutrition-bench: Russian Nutrition, Household Units and Food-Logging Evaluation Benchmark"
 type: dataset
-version: "1.0.0"
-date-released: "2026-12-24"
+version: "1.0.1"
+date-released: "2026-12-22"
 license: MIT
 authors:
   - family-names: "Kuzmin"
@@ -22,4 +22,5 @@ keywords:
   - hallucination-resistance
   - evaluation
   - open-source
-doi: "10.5281/zenodo.25530785"
+# Concept DOI (always resolves to latest archived version); v1.0.0 snapshot is 10.5281/zenodo.25530785
+doi: "10.5281/zenodo.25530784"

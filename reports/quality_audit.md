@@ -1,4 +1,4 @@
-# Quality Audit Report — `checksave-ru-nutrition-bench` v1.0.0
+# Quality Audit Report — `checksave-ru-nutrition-bench` v1.0.1
 
 - **foods_kb:** 1210 rows | Atwater: `{'pass': 1199, 'exempt_fiber_or_total_carbs': 1, 'exempt_alcohol_ethanol': 6, 'exempt_polyols_sweeteners': 2, 'exempt_organic_acids': 2}`
 - **household_units:** 1370 rows | Liquid density range (g/ml): `[0.625, 1.0, 1.4]`

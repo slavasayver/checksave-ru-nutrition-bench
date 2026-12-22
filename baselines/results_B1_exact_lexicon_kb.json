@@ -7,8 +7,8 @@
     "match_threshold": 0.45,
     "total_cases": 572,
     "non_abstention_total": 512,
-    "non_abstention_answered": 150,
-    "coverage_pct": 29.3,
+    "non_abstention_answered": 151,
+    "coverage_pct": 29.49,
     "structural": {
       "raw_valid_json_rate_pct": 100.0,
       "schema_valid_rate_pct": 100.0,
@@ -16,56 +16,56 @@
       "atwater_self_consistency_rate_pct": 100.0
     },
     "nutrition_answered_only": {
-      "kcal_mae": 78.61,
+      "kcal_mae": 60.77,
       "kcal_mae_ci95": [
-        78.61,
-        52.57,
-        111.17
+        60.77,
+        49.77,
+        73.17
       ],
       "kcal_median_ae": 0.0,
-      "kcal_p90_ae": 217.8,
-      "kcal_wape_pct": 29.43,
-      "kcal_smape_pct": 30.94,
-      "kcal_acc_within_10pct": 67.33,
-      "kcal_acc_within_20pct": 68.0,
-      "kcal_acc_within_25kcal": 67.33,
-      "kcal_acc_policy_tol_pct": 67.33,
+      "kcal_p90_ae": 214.4,
+      "kcal_wape_pct": 22.82,
+      "kcal_smape_pct": 30.16,
+      "kcal_acc_within_10pct": 68.21,
+      "kcal_acc_within_20pct": 68.21,
+      "kcal_acc_within_25kcal": 68.21,
+      "kcal_acc_policy_tol_pct": 68.21,
       "kcal_acc_policy_tol_ci95": [
-        67.33,
-        61.33,
-        72.67
+        68.21,
+        62.91,
+        73.51
       ],
-      "protein_mae_g": 5.18,
-      "fat_mae_g": 4.54,
-      "carbs_mae_g": 4.01,
-      "macro_wape_pct": 25.84,
+      "protein_mae_g": 5.13,
+      "fat_mae_g": 2.58,
+      "carbs_mae_g": 3.97,
+      "macro_wape_pct": 22.07,
       "zero_cal_mae_kcal": null,
       "zero_cal_within_5kcal_pct": null
     },
     "end_to_end": {
-      "kcal_acc_policy_tol_pct": 19.73,
+      "kcal_acc_policy_tol_pct": 20.12,
       "kcal_acc_policy_tol_ci95": [
-        19.73,
-        17.38,
-        21.88
+        20.12,
+        17.77,
+        22.46
       ]
     },
     "items": {
-      "item_micro_precision": 93.38,
-      "item_micro_recall": 75.4,
-      "item_micro_f1_pct": 83.43,
-      "item_macro_f1_pct": 88.38,
+      "item_micro_precision": 93.42,
+      "item_micro_recall": 75.53,
+      "item_micro_f1_pct": 83.53,
+      "item_macro_f1_pct": 88.45,
       "item_macro_f1_ci95": [
-        88.38,
-        84.93,
-        91.2
+        88.45,
+        85.23,
+        91.39
       ],
-      "kb_grounding_acc_pct": 74.87,
-      "matched_item_grams_mae": 15.0,
-      "matched_item_grams_acc_within_20pct": 87.94,
-      "matched_item_kcal_mae": 39.98,
-      "matched_item_protein_mae_g": 1.02,
-      "item_count_exact_match_pct": 82.0
+      "kb_grounding_acc_pct": 75.0,
+      "matched_item_grams_mae": 12.96,
+      "matched_item_grams_acc_within_20pct": 88.03,
+      "matched_item_kcal_mae": 21.28,
+      "matched_item_protein_mae_g": 1.0,
+      "item_count_exact_match_pct": 82.12
     },
     "contrast_pairs": {
       "total_pairs": 53,
@@ -87,26 +87,26 @@
       "must_abstain_total": 60,
       "hallucination_rate_on_must_abstain_pct": 1.67,
       "abstention_recall_pct": 98.33,
-      "abstention_precision_pct": 14.01,
-      "abstention_f1_pct": 24.53,
-      "false_abstention_on_exact_pct": 70.3,
+      "abstention_precision_pct": 14.05,
+      "abstention_f1_pct": 24.58,
+      "false_abstention_on_exact_pct": 70.1,
       "over_abstention_on_soft_defaultable_pct": 100.0,
       "soft_default_ok_rate_pct": 0.0
     },
     "retriever_recall_at_k_pct": null,
     "by_category_kcal_mae": {
-      "asr_noise_and_colloquial_ru": 75.2,
+      "asr_noise_and_colloquial_ru": 56.8,
       "dish_portions": 23.2,
       "household_units": 23.1,
       "multi_item_meal": 216.2,
       "recipe_scaling_fractions": 303.2,
-      "single_exact_grams": 49.1,
-      "synonyms_slang_typos": 274.0,
+      "single_exact_grams": 25.0,
+      "synonyms_slang_typos": 34.5,
       "zero_and_modifiers": 7.1
     },
     "by_category_policy_acc_pct": {
       "abstention_ambiguous": 0.0,
-      "asr_noise_and_colloquial_ru": 5.9,
+      "asr_noise_and_colloquial_ru": 11.8,
       "dish_portions": 60.4,
       "fat_pct_and_state_modifiers": 0.0,
       "household_units": 16.7,
@@ -115,13 +115,13 @@
       "raw_vs_cooked_trap": 0.0,
       "recipe_scaling_fractions": 0.0,
       "single_exact_grams": 83.1,
-      "synonyms_slang_typos": 7.0,
+      "synonyms_slang_typos": 8.8,
       "volume_vs_mass_density": 0.0,
       "zero_and_modifiers": 35.7
     },
     "by_difficulty_policy_acc_pct": {
       "easy": 72.9,
-      "hard": 2.3,
+      "hard": 3.3,
       "medium": 9.5
     }
   },
@@ -671,7 +671,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 1764.0,
+      "kcal_err": 367.5,
       "gold_kcal": 441.0,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -3398,8 +3398,8 @@
       "category": "synonyms_slang_typos",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 1370.2,
+      "within_pol": 1.0,
+      "kcal_err": 4.4,
       "gold_kcal": 114.9,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -3410,10 +3410,10 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": null,
+      "kcal_err": 202.5,
       "gold_kcal": 135.0,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0451": {
       "schema_ok": true,
@@ -5930,7 +5930,7 @@
       "pair_id": "fat_003",
       "within_pol": 0.0,
       "kcal_err": null,
-      "gold_kcal": 80.0,
+      "gold_kcal": 82.4,
       "item_f1": 0.0,
       "abst_correct": 0.0
     },
@@ -5941,7 +5941,7 @@
       "pair_id": "fat_003",
       "within_pol": 0.0,
       "kcal_err": null,
-      "gold_kcal": 160.0,
+      "gold_kcal": 164.8,
       "item_f1": 0.0,
       "abst_correct": 0.0
     },
@@ -6148,8 +6148,8 @@
       "category": "asr_noise_and_colloquial_ru",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 55.2,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 414.0,
       "item_f1": 1.0,
       "abst_correct": 1.0

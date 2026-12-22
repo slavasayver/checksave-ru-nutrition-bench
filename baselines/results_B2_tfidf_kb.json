@@ -7,129 +7,129 @@
     "match_threshold": 0.45,
     "total_cases": 572,
     "non_abstention_total": 512,
-    "non_abstention_answered": 480,
-    "coverage_pct": 93.75,
+    "non_abstention_answered": 499,
+    "coverage_pct": 97.46,
     "structural": {
       "raw_valid_json_rate_pct": 100.0,
       "schema_valid_rate_pct": 100.0,
       "arithmetic_consistency_rate_pct": 100.0,
-      "atwater_self_consistency_rate_pct": 99.77
+      "atwater_self_consistency_rate_pct": 99.78
     },
     "nutrition_answered_only": {
-      "kcal_mae": 275.2,
+      "kcal_mae": 72.67,
       "kcal_mae_ci95": [
-        275.2,
-        106.04,
-        497.43
+        72.67,
+        61.13,
+        84.51
       ],
       "kcal_median_ae": 0.0,
-      "kcal_p90_ae": 372.36,
-      "kcal_wape_pct": 101.98,
-      "kcal_smape_pct": 29.13,
-      "kcal_acc_within_10pct": 60.3,
-      "kcal_acc_within_20pct": 65.45,
-      "kcal_acc_within_25kcal": 61.46,
-      "kcal_acc_policy_tol_pct": 62.5,
+      "kcal_p90_ae": 244.6,
+      "kcal_wape_pct": 26.96,
+      "kcal_smape_pct": 20.89,
+      "kcal_acc_within_10pct": 64.74,
+      "kcal_acc_within_20pct": 71.75,
+      "kcal_acc_within_25kcal": 64.93,
+      "kcal_acc_policy_tol_pct": 66.53,
       "kcal_acc_policy_tol_ci95": [
-        62.5,
-        58.74,
-        66.04
+        66.53,
+        62.93,
+        70.14
       ],
-      "protein_mae_g": 22.06,
-      "fat_mae_g": 5.9,
-      "carbs_mae_g": 35.46,
-      "macro_wape_pct": 116.7,
-      "zero_cal_mae_kcal": 6.82,
-      "zero_cal_within_5kcal_pct": 92.86
+      "protein_mae_g": 4.57,
+      "fat_mae_g": 3.8,
+      "carbs_mae_g": 7.41,
+      "macro_wape_pct": 29.04,
+      "zero_cal_mae_kcal": 14.14,
+      "zero_cal_within_5kcal_pct": 85.71
     },
     "end_to_end": {
-      "kcal_acc_policy_tol_pct": 58.59,
+      "kcal_acc_policy_tol_pct": 64.84,
       "kcal_acc_policy_tol_ci95": [
-        58.59,
-        54.88,
-        62.3
+        64.84,
+        61.52,
+        68.55
       ]
     },
     "items": {
-      "item_micro_precision": 73.22,
-      "item_micro_recall": 73.0,
-      "item_micro_f1_pct": 73.11,
-      "item_macro_f1_pct": 77.8,
+      "item_micro_precision": 72.38,
+      "item_micro_recall": 75.88,
+      "item_micro_f1_pct": 74.09,
+      "item_macro_f1_pct": 78.71,
       "item_macro_f1_ci95": [
-        77.8,
-        74.98,
-        80.66
+        78.71,
+        76.15,
+        81.54
       ],
-      "kb_grounding_acc_pct": 63.65,
-      "matched_item_grams_mae": 150.25,
-      "matched_item_grams_acc_within_20pct": 84.92,
-      "matched_item_kcal_mae": 216.38,
-      "matched_item_protein_mae_g": 17.82,
-      "item_count_exact_match_pct": 82.5
+      "kb_grounding_acc_pct": 66.37,
+      "matched_item_grams_mae": 9.84,
+      "matched_item_grams_acc_within_20pct": 91.14,
+      "matched_item_kcal_mae": 20.31,
+      "matched_item_protein_mae_g": 1.29,
+      "item_count_exact_match_pct": 84.57
     },
     "contrast_pairs": {
       "total_pairs": 53,
-      "pair_strict_acc_pct": 54.72,
+      "pair_strict_acc_pct": 58.49,
       "pair_strict_acc_ci95": [
-        54.72,
-        41.51,
-        67.92
+        58.49,
+        45.28,
+        71.7
       ],
-      "pair_direction_acc_pct": 64.15,
+      "pair_direction_acc_pct": 77.36,
       "pair_direction_acc_ci95": [
-        64.15,
-        50.94,
-        77.36
+        77.36,
+        66.04,
+        88.68
       ],
-      "pair_median_ratio_error": 0.008
+      "pair_median_ratio_error": 0.041
     },
     "abstention": {
       "must_abstain_total": 60,
-      "hallucination_rate_on_must_abstain_pct": 48.33,
-      "abstention_recall_pct": 51.67,
-      "abstention_precision_pct": 49.21,
-      "abstention_f1_pct": 50.41,
-      "false_abstention_on_exact_pct": 6.34,
+      "hallucination_rate_on_must_abstain_pct": 56.67,
+      "abstention_recall_pct": 43.33,
+      "abstention_precision_pct": 66.67,
+      "abstention_f1_pct": 52.53,
+      "false_abstention_on_exact_pct": 2.57,
       "over_abstention_on_soft_defaultable_pct": 0.0,
-      "soft_default_ok_rate_pct": 71.43
+      "soft_default_ok_rate_pct": 85.71
     },
     "retriever_recall_at_k_pct": null,
     "by_category_kcal_mae": {
       "abstention_ambiguous": 13.0,
-      "asr_noise_and_colloquial_ru": 5640.1,
-      "dish_portions": 199.9,
-      "fat_pct_and_state_modifiers": 18.1,
-      "household_units": 118.3,
-      "multi_item_meal": 181.2,
-      "negation_and_exclusions": 44.1,
-      "raw_vs_cooked_trap": 17.2,
-      "recipe_scaling_fractions": 348.2,
-      "single_exact_grams": 53.7,
-      "synonyms_slang_typos": 357.8,
-      "volume_vs_mass_density": 32.6,
-      "zero_and_modifiers": 3.2
+      "asr_noise_and_colloquial_ru": 28.1,
+      "dish_portions": 201.9,
+      "fat_pct_and_state_modifiers": 19.0,
+      "household_units": 15.7,
+      "multi_item_meal": 127.7,
+      "negation_and_exclusions": 67.8,
+      "raw_vs_cooked_trap": 14.8,
+      "recipe_scaling_fractions": 361.0,
+      "single_exact_grams": 30.0,
+      "synonyms_slang_typos": 16.6,
+      "volume_vs_mass_density": 30.5,
+      "zero_and_modifiers": 3.6
     },
     "by_category_policy_acc_pct": {
       "abstention_ambiguous": 100.0,
-      "asr_noise_and_colloquial_ru": 29.4,
+      "asr_noise_and_colloquial_ru": 47.1,
       "dish_portions": 43.8,
       "fat_pct_and_state_modifiers": 75.0,
-      "household_units": 62.5,
-      "multi_item_meal": 36.4,
-      "negation_and_exclusions": 50.0,
-      "raw_vs_cooked_trap": 74.3,
+      "household_units": 77.1,
+      "multi_item_meal": 43.6,
+      "negation_and_exclusions": 43.8,
+      "raw_vs_cooked_trap": 83.8,
       "recipe_scaling_fractions": 0.0,
       "single_exact_grams": 83.1,
-      "synonyms_slang_typos": 71.9,
-      "volume_vs_mass_density": 56.2,
-      "zero_and_modifiers": 92.9
+      "synonyms_slang_typos": 82.5,
+      "volume_vs_mass_density": 62.5,
+      "zero_and_modifiers": 96.4
     },
     "by_difficulty_policy_acc_pct": {
       "easy": 65.4,
-      "hard": 60.5,
-      "medium": 52.6
+      "hard": 67.9,
+      "medium": 61.1
     },
-    "dev_tuned_threshold": 0.32
+    "dev_tuned_threshold": 0.28
   },
   "per_example": {
     "eval_0001": {
@@ -435,9 +435,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 244.5,
+      "kcal_err": 306.5,
       "gold_kcal": 12.0,
-      "item_f1": 0.6667,
+      "item_f1": 0.5,
       "abst_correct": 1.0
     },
     "eval_0039": {
@@ -677,7 +677,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 1764.0,
+      "kcal_err": 367.5,
       "gold_kcal": 441.0,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -765,9 +765,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 107.8,
+      "kcal_err": 45.8,
       "gold_kcal": 134.8,
-      "item_f1": 1.0,
+      "item_f1": 0.6667,
       "abst_correct": 1.0
     },
     "eval_0079": {
@@ -842,7 +842,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 493.2,
+      "kcal_err": 75.6,
       "gold_kcal": 217.8,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -853,7 +853,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 602.1,
+      "kcal_err": 37.8,
       "gold_kcal": 108.9,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -864,7 +864,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 111.6,
+      "kcal_err": 30.6,
       "gold_kcal": 172.8,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -874,8 +874,8 @@
       "category": "household_units",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 129.6,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 129.6,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -973,8 +973,8 @@
       "category": "household_units",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 2131.5,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 73.5,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -984,8 +984,8 @@
       "category": "household_units",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 202.5,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 135.0,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -995,8 +995,8 @@
       "category": "household_units",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 135.0,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 202.5,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -1006,8 +1006,8 @@
       "category": "household_units",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 76.0,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 80.0,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -1029,7 +1029,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 77.5,
+      "kcal_err": 22.5,
       "gold_kcal": 77.5,
       "item_f1": 0.0,
       "abst_correct": 1.0
@@ -1050,8 +1050,8 @@
       "category": "household_units",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 82.6,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 82.6,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -1204,8 +1204,8 @@
       "category": "household_units",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 740.3,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 211.5,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -1623,9 +1623,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 214.4,
+      "kcal_err": 308.8,
       "gold_kcal": 643.2,
-      "item_f1": 1.0,
+      "item_f1": 0.6667,
       "abst_correct": 1.0
     },
     "eval_0245": {
@@ -1658,7 +1658,7 @@
       "within_pol": 0.0,
       "kcal_err": 37.2,
       "gold_kcal": 74.4,
-      "item_f1": 1.0,
+      "item_f1": 0.6667,
       "abst_correct": 1.0
     },
     "eval_0249": {
@@ -1843,9 +1843,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 78.0,
+      "kcal_err": 86.0,
       "gold_kcal": 669.2,
-      "item_f1": 0.6667,
+      "item_f1": 0.8571,
       "abst_correct": 1.0
     },
     "eval_0272": {
@@ -1909,7 +1909,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 493.2,
+      "kcal_err": 75.6,
       "gold_kcal": 462.0,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -1942,10 +1942,10 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": null,
+      "kcal_err": 100.8,
       "gold_kcal": 183.6,
       "item_f1": 0.0,
-      "abst_correct": 0.0
+      "abst_correct": 1.0
     },
     "eval_0283": {
       "schema_ok": true,
@@ -1974,10 +1974,10 @@
       "category": "multi_item_meal",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 259.4,
+      "within_pol": 1.0,
+      "kcal_err": 29.0,
       "gold_kcal": 456.8,
-      "item_f1": 0.4,
+      "item_f1": 0.6667,
       "abst_correct": 1.0
     },
     "eval_0287": {
@@ -1997,7 +1997,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 241.2,
+      "kcal_err": 525.6,
       "gold_kcal": 385.2,
       "item_f1": 0.0,
       "abst_correct": 1.0
@@ -2008,9 +2008,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 236.8,
+      "kcal_err": 72.8,
       "gold_kcal": 704.6,
-      "item_f1": 0.0,
+      "item_f1": 0.3333,
       "abst_correct": 1.0
     },
     "eval_0290": {
@@ -2030,9 +2030,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 216.4,
+      "kcal_err": 72.0,
       "gold_kcal": 360.4,
-      "item_f1": 0.5,
+      "item_f1": 0.8,
       "abst_correct": 1.0
     },
     "eval_0292": {
@@ -2074,9 +2074,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 118.4,
+      "kcal_err": 406.8,
       "gold_kcal": 508.0,
-      "item_f1": 0.0,
+      "item_f1": 0.4,
       "abst_correct": 1.0
     },
     "eval_0297": {
@@ -2107,9 +2107,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 510.4,
+      "kcal_err": 222.0,
       "gold_kcal": 748.0,
-      "item_f1": 0.2857,
+      "item_f1": 0.5,
       "abst_correct": 1.0
     },
     "eval_0300": {
@@ -2128,10 +2128,10 @@
       "category": "multi_item_meal",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 187.1,
+      "within_pol": 1.0,
+      "kcal_err": 23.1,
       "gold_kcal": 488.3,
-      "item_f1": 0.0,
+      "item_f1": 0.3333,
       "abst_correct": 1.0
     },
     "eval_0303": {
@@ -2151,7 +2151,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 493.2,
+      "kcal_err": 75.6,
       "gold_kcal": 324.6,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -2173,9 +2173,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 167.1,
+      "kcal_err": 117.3,
       "gold_kcal": 488.1,
-      "item_f1": 0.4,
+      "item_f1": 0.3333,
       "abst_correct": 1.0
     },
     "eval_0309": {
@@ -2184,7 +2184,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 492.6,
+      "kcal_err": 76.2,
       "gold_kcal": 311.4,
       "item_f1": 0.5,
       "abst_correct": 1.0
@@ -2238,10 +2238,10 @@
       "category": "multi_item_meal",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 259.4,
+      "within_pol": 1.0,
+      "kcal_err": 29.0,
       "gold_kcal": 307.4,
-      "item_f1": 0.0,
+      "item_f1": 0.5,
       "abst_correct": 1.0
     },
     "eval_0316": {
@@ -2250,7 +2250,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 493.2,
+      "kcal_err": 75.6,
       "gold_kcal": 362.6,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -2316,7 +2316,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 492.6,
+      "kcal_err": 76.2,
       "gold_kcal": 311.4,
       "item_f1": 0.5,
       "abst_correct": 1.0
@@ -2327,9 +2327,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 300.6,
+      "kcal_err": 147.8,
       "gold_kcal": 348.6,
-      "item_f1": 0.0,
+      "item_f1": 0.3333,
       "abst_correct": 1.0
     },
     "eval_0325": {
@@ -2337,10 +2337,10 @@
       "category": "multi_item_meal",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 259.4,
+      "within_pol": 1.0,
+      "kcal_err": 29.0,
       "gold_kcal": 577.4,
-      "item_f1": 0.4,
+      "item_f1": 0.6667,
       "abst_correct": 1.0
     },
     "eval_0326": {
@@ -2382,9 +2382,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 167.1,
+      "kcal_err": 117.3,
       "gold_kcal": 367.5,
-      "item_f1": 0.4,
+      "item_f1": 0.3333,
       "abst_correct": 1.0
     },
     "eval_0332": {
@@ -2404,9 +2404,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 350.0,
+      "kcal_err": 664.0,
       "gold_kcal": 522.2,
-      "item_f1": 0.6667,
+      "item_f1": 0.5,
       "abst_correct": 1.0
     },
     "eval_0334": {
@@ -2437,10 +2437,10 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": null,
+      "kcal_err": 100.8,
       "gold_kcal": 183.6,
       "item_f1": 0.0,
-      "abst_correct": 0.0
+      "abst_correct": 1.0
     },
     "eval_0339": {
       "schema_ok": true,
@@ -2459,7 +2459,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 804.1,
+      "kcal_err": 235.3,
       "gold_kcal": 401.9,
       "item_f1": 0.6667,
       "abst_correct": 1.0
@@ -2491,8 +2491,8 @@
       "category": "multi_item_meal",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 111.6,
+      "within_pol": 1.0,
+      "kcal_err": 30.6,
       "gold_kcal": 407.0,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -2514,7 +2514,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 493.2,
+      "kcal_err": 75.6,
       "gold_kcal": 396.8,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -2536,9 +2536,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 93.6,
+      "kcal_err": 190.8,
       "gold_kcal": 237.6,
-      "item_f1": 0.5,
+      "item_f1": 0.4,
       "abst_correct": 1.0
     },
     "eval_0349": {
@@ -2558,7 +2558,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 493.2,
+      "kcal_err": 75.6,
       "gold_kcal": 452.0,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -2569,9 +2569,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 609.0,
+      "kcal_err": 573.0,
       "gold_kcal": 657.0,
-      "item_f1": 0.0,
+      "item_f1": 0.5,
       "abst_correct": 1.0
     },
     "eval_0352": {
@@ -2591,7 +2591,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 493.2,
+      "kcal_err": 75.6,
       "gold_kcal": 217.8,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -2679,9 +2679,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 348.4,
+      "kcal_err": 545.2,
       "gold_kcal": 663.7,
-      "item_f1": 0.6667,
+      "item_f1": 0.75,
       "abst_correct": 1.0
     },
     "eval_0366": {
@@ -2723,7 +2723,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 493.2,
+      "kcal_err": 75.6,
       "gold_kcal": 217.8,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -2745,9 +2745,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 216.6,
+      "kcal_err": 677.0,
       "gold_kcal": 603.8,
-      "item_f1": 0.3333,
+      "item_f1": 0.5,
       "abst_correct": 1.0
     },
     "eval_0374": {
@@ -2777,10 +2777,10 @@
       "category": "multi_item_meal",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 215.1,
+      "within_pol": 1.0,
+      "kcal_err": 51.1,
       "gold_kcal": 605.3,
-      "item_f1": 0.3333,
+      "item_f1": 0.5714,
       "abst_correct": 1.0
     },
     "eval_0378": {
@@ -2789,9 +2789,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 231.6,
+      "kcal_err": 67.6,
       "gold_kcal": 570.8,
-      "item_f1": 0.4,
+      "item_f1": 0.6667,
       "abst_correct": 1.0
     },
     "eval_0380": {
@@ -2799,10 +2799,10 @@
       "category": "multi_item_meal",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 184.4,
+      "within_pol": 1.0,
+      "kcal_err": 20.4,
       "gold_kcal": 457.4,
-      "item_f1": 0.4,
+      "item_f1": 0.6667,
       "abst_correct": 1.0
     },
     "eval_0381": {
@@ -2833,9 +2833,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 474.0,
+      "kcal_err": 544.0,
       "gold_kcal": 694.0,
-      "item_f1": 0.4,
+      "item_f1": 0.5714,
       "abst_correct": 1.0
     },
     "eval_0384": {
@@ -2855,7 +2855,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 493.2,
+      "kcal_err": 75.6,
       "gold_kcal": 324.6,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -2866,9 +2866,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 212.6,
+      "kcal_err": 517.0,
       "gold_kcal": 582.5,
-      "item_f1": 0.4,
+      "item_f1": 0.3333,
       "abst_correct": 1.0
     },
     "eval_0389": {
@@ -2943,7 +2943,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 493.2,
+      "kcal_err": 75.6,
       "gold_kcal": 362.6,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -2954,9 +2954,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 93.6,
+      "kcal_err": 190.8,
       "gold_kcal": 387.0,
-      "item_f1": 0.6667,
+      "item_f1": 0.5714,
       "abst_correct": 1.0
     },
     "eval_0397": {
@@ -2965,7 +2965,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 111.6,
+      "kcal_err": 30.6,
       "gold_kcal": 284.6,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -3030,10 +3030,10 @@
       "category": "multi_item_meal",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 287.2,
+      "within_pol": 1.0,
+      "kcal_err": 1.2,
       "gold_kcal": 459.4,
-      "item_f1": 0.8,
+      "item_f1": 1.0,
       "abst_correct": 1.0
     },
     "eval_0407": {
@@ -3096,8 +3096,8 @@
       "category": "synonyms_slang_typos",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 15174.3,
+      "within_pol": 1.0,
+      "kcal_err": 1.7,
       "gold_kcal": 260.7,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -3162,11 +3162,11 @@
       "category": "synonyms_slang_typos",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": null,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 177.5,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0421": {
       "schema_ok": true,
@@ -3283,11 +3283,11 @@
       "category": "synonyms_slang_typos",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": null,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 495.0,
       "item_f1": 0.0,
-      "abst_correct": 0.0
+      "abst_correct": 1.0
     },
     "eval_0435": {
       "schema_ok": true,
@@ -3316,11 +3316,11 @@
       "category": "synonyms_slang_typos",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": null,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 615.0,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0438": {
       "schema_ok": true,
@@ -3382,11 +3382,11 @@
       "category": "synonyms_slang_typos",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": null,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 212.0,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0446": {
       "schema_ok": true,
@@ -3404,8 +3404,8 @@
       "category": "synonyms_slang_typos",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 1370.2,
+      "within_pol": 1.0,
+      "kcal_err": 4.4,
       "gold_kcal": 114.9,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -3416,9 +3416,9 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 810.0,
+      "kcal_err": 202.5,
       "gold_kcal": 135.0,
-      "item_f1": 0.6667,
+      "item_f1": 1.0,
       "abst_correct": 1.0
     },
     "eval_0451": {
@@ -3515,7 +3515,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 932.7,
+      "kcal_err": 62.4,
       "gold_kcal": 174.3,
       "item_f1": 0.0,
       "abst_correct": 1.0
@@ -3811,11 +3811,11 @@
       "category": "zero_and_modifiers",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": null,
+      "within_pol": 1.0,
+      "kcal_err": 12.6,
       "gold_kcal": 129.6,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0498": {
       "schema_ok": true,
@@ -4002,7 +4002,7 @@
       "kcal_err": null,
       "gold_kcal": null,
       "item_f1": null,
-      "abst_correct": 1.0
+      "abst_correct": 0.0
     },
     "eval_0518": {
       "schema_ok": true,
@@ -4090,7 +4090,7 @@
       "kcal_err": null,
       "gold_kcal": null,
       "item_f1": null,
-      "abst_correct": 1.0
+      "abst_correct": 0.0
     },
     "eval_0528": {
       "schema_ok": true,
@@ -4156,7 +4156,7 @@
       "kcal_err": null,
       "gold_kcal": null,
       "item_f1": null,
-      "abst_correct": 1.0
+      "abst_correct": 0.0
     },
     "eval_0537": {
       "schema_ok": true,
@@ -4398,7 +4398,7 @@
       "kcal_err": null,
       "gold_kcal": null,
       "item_f1": null,
-      "abst_correct": 1.0
+      "abst_correct": 0.0
     },
     "eval_0564": {
       "schema_ok": true,
@@ -4526,11 +4526,11 @@
       "category": "raw_vs_cooked_trap",
       "policy": "exact_or_estimable",
       "pair_id": "pair_004",
-      "within_pol": 0.0,
-      "kcal_err": null,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 360.0,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0583": {
       "schema_ok": true,
@@ -4548,11 +4548,11 @@
       "category": "raw_vs_cooked_trap",
       "policy": "exact_or_estimable",
       "pair_id": "pair_005",
-      "within_pol": 0.0,
-      "kcal_err": null,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 256.9,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0585": {
       "schema_ok": true,
@@ -4570,11 +4570,11 @@
       "category": "raw_vs_cooked_trap",
       "policy": "exact_or_estimable",
       "pair_id": "pair_006",
-      "within_pol": 0.0,
-      "kcal_err": null,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 440.4,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0587": {
       "schema_ok": true,
@@ -5054,21 +5054,21 @@
       "category": "raw_vs_cooked_trap",
       "policy": "exact_or_estimable",
       "pair_id": "pair_035",
-      "within_pol": 0.0,
-      "kcal_err": null,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 249.6,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0645": {
       "schema_ok": true,
       "category": "raw_vs_cooked_trap",
       "policy": "exact_or_estimable",
       "pair_id": "pair_035",
-      "within_pol": 0.0,
-      "kcal_err": 88.8,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 247.2,
-      "item_f1": 0.0,
+      "item_f1": 1.0,
       "abst_correct": 1.0
     },
     "eval_0646": {
@@ -5076,21 +5076,21 @@
       "category": "raw_vs_cooked_trap",
       "policy": "exact_or_estimable",
       "pair_id": "pair_036",
-      "within_pol": 0.0,
-      "kcal_err": null,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 332.8,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0647": {
       "schema_ok": true,
       "category": "raw_vs_cooked_trap",
       "policy": "exact_or_estimable",
       "pair_id": "pair_036",
-      "within_pol": 0.0,
-      "kcal_err": 118.4,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 329.6,
-      "item_f1": 0.0,
+      "item_f1": 1.0,
       "abst_correct": 1.0
     },
     "eval_0650": {
@@ -5110,10 +5110,10 @@
       "policy": "exact_or_estimable",
       "pair_id": "pair_038",
       "within_pol": 0.0,
-      "kcal_err": null,
+      "kcal_err": 132.0,
       "gold_kcal": 184.0,
       "item_f1": 0.0,
-      "abst_correct": 0.0
+      "abst_correct": 1.0
     },
     "eval_0652": {
       "schema_ok": true,
@@ -5340,10 +5340,10 @@
       "category": "negation_and_exclusions",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 1.0,
-      "kcal_err": 0.0,
+      "within_pol": 0.0,
+      "kcal_err": 102.5,
       "gold_kcal": 5.0,
-      "item_f1": 1.0,
+      "item_f1": 0.6667,
       "abst_correct": 1.0
     },
     "eval_0675": {
@@ -5396,10 +5396,10 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": null,
+      "kcal_err": 272.5,
       "gold_kcal": 184.0,
       "item_f1": 0.0,
-      "abst_correct": 0.0
+      "abst_correct": 1.0
     },
     "eval_0683": {
       "schema_ok": true,
@@ -5616,10 +5616,10 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": null,
+      "kcal_err": 553.0,
       "gold_kcal": 276.5,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0710": {
       "schema_ok": true,
@@ -5868,11 +5868,11 @@
       "category": "volume_vs_mass_density",
       "policy": "exact_or_estimable",
       "pair_id": "dens_008",
-      "within_pol": 0.0,
-      "kcal_err": null,
+      "within_pol": 1.0,
+      "kcal_err": 3.2,
       "gold_kcal": 111.2,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0737": {
       "schema_ok": true,
@@ -5913,10 +5913,10 @@
       "policy": "exact_or_estimable",
       "pair_id": "fat_002",
       "within_pol": 0.0,
-      "kcal_err": null,
+      "kcal_err": 25.5,
       "gold_kcal": 144.0,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0745": {
       "schema_ok": true,
@@ -5935,8 +5935,8 @@
       "policy": "exact_or_estimable",
       "pair_id": "fat_003",
       "within_pol": 1.0,
-      "kcal_err": 0.0,
-      "gold_kcal": 80.0,
+      "kcal_err": 2.4,
+      "gold_kcal": 82.4,
       "item_f1": 1.0,
       "abst_correct": 1.0
     },
@@ -5946,8 +5946,8 @@
       "policy": "exact_or_estimable",
       "pair_id": "fat_003",
       "within_pol": 1.0,
-      "kcal_err": 0.0,
-      "gold_kcal": 160.0,
+      "kcal_err": 4.8,
+      "gold_kcal": 164.8,
       "item_f1": 1.0,
       "abst_correct": 1.0
     },
@@ -6133,29 +6133,29 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": null,
+      "kcal_err": 30.6,
       "gold_kcal": 172.8,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0772": {
       "schema_ok": true,
       "category": "asr_noise_and_colloquial_ru",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": null,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 247.2,
-      "item_f1": 0.0,
-      "abst_correct": 0.0
+      "item_f1": 1.0,
+      "abst_correct": 1.0
     },
     "eval_0773": {
       "schema_ok": true,
       "category": "asr_noise_and_colloquial_ru",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 55.2,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 414.0,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -6177,7 +6177,7 @@
       "policy": "exact_or_estimable",
       "pair_id": null,
       "within_pol": 0.0,
-      "kcal_err": 228.6,
+      "kcal_err": 127.8,
       "gold_kcal": 176.4,
       "item_f1": 0.0,
       "abst_correct": 1.0
@@ -6187,8 +6187,8 @@
       "category": "asr_noise_and_colloquial_ru",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 48330.0,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 270.0,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -6198,8 +6198,8 @@
       "category": "asr_noise_and_colloquial_ru",
       "policy": "soft_defaultable",
       "pair_id": null,
-      "within_pol": 0.0,
-      "kcal_err": 18845.4,
+      "within_pol": 1.0,
+      "kcal_err": 0.0,
       "gold_kcal": 264.6,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -6220,8 +6220,8 @@
       "category": "asr_noise_and_colloquial_ru",
       "policy": "exact_or_estimable",
       "pair_id": null,
-      "within_pol": 1.0,
-      "kcal_err": 0.0,
+      "within_pol": 0.0,
+      "kcal_err": 13.5,
       "gold_kcal": 67.5,
       "item_f1": 1.0,
       "abst_correct": 1.0
@@ -6301,7 +6301,7 @@
       "kcal_err": null,
       "gold_kcal": null,
       "item_f1": null,
-      "abst_correct": 1.0
+      "abst_correct": 0.0
     },
     "eval_0790": {
       "schema_ok": true,

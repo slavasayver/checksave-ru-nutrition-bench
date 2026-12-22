@@ -2,7 +2,7 @@
 license: mit
 language:
   - ru
-pretty_name: Check Save Russian Nutrition Benchmark (v1.0.0)
+pretty_name: Check Save Russian Nutrition Benchmark (v1.0.1)
 size_categories:
   - 1K<n<10K
 task_categories:
@@ -36,9 +36,9 @@ configs:
         path: data/nl_food_log_eval_test.jsonl
 ---
 
-# checksave-ru-nutrition-bench (`v1.0.0`)
+# checksave-ru-nutrition-bench (`v1.0.1`)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25530785.svg)](https://doi.org/10.5281/zenodo.25530785)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25530784.svg)](https://doi.org/10.5281/zenodo.25530784)
 
 **Russian Nutrition Knowledge Base, Household Unit Conversions & Structured-Output LLM Evaluation Benchmark** derived from the open-source offline tracker **[Check Save](https://github.com/slavasayver/check-save)** (`v1.2.5` release / `v1.2.6` main, MIT).
 
@@ -59,20 +59,23 @@ Author: **Vyacheslav Sergeevich Kuzmin (Кузьмин Вячеслав Серг
 - **14 diagnostic categories** in `nl_food_log_eval`, including **69 complete contrast pairs** (`raw_vs_cooked_trap`, `fat_pct_and_state_modifiers`, `volume_vs_mass_density`), **negations**, **recipe scaling/fractions**, **ASR noise**, **soft-defaultable everyday phrasing**, and **true `must_abstain` / out-of-scope / implausible quantity checks**.
 - **Template-disjoint split:** `dev_templates ∩ test_templates = ∅`, zero `pair_id` split across `dev` and `test`.
 - **Two evaluation tracks:** Track A **`closed_book`** and Track B **`kb_rag_bm25`** (char-TF-IDF retriever, `Recall@12 = 93.25%`) / **`kb_rag_oracle`** (explicitly marked upper bound).
+- **Liquid density convention:** Explicit `мл` cow-milk queries in `nl_food_log_eval` (`eval_0721`, `eval_0736`, `eval_0746`, `eval_0747`) use `1.03 g/ml`, while retail glass/spoon conversions in `household_units` retain Check Save's rounded `1.0 g/ml` everyday convention.
 
 ---
 
 ## Reproducible Non-LLM Baselines (`split=test`, `n=572`)
 
-All baselines run **100% offline with zero LLM API calls** via `python scripts/run_baselines.py` and are scored through `scripts/eval_llm.py` (`seed=42`, stratified bootstrap `n_boot=2000`). Threshold for `B2_tfidf_kb` (`0.32`) was tuned **strictly on `split=dev`**.
+All baselines run **100% offline with zero LLM API calls** via `python scripts/run_baselines.py` and are scored through `scripts/eval_llm.py` (`seed=42`, stratified bootstrap `n_boot=2000`). Threshold for `B2_tfidf_kb` (`0.28`) was tuned **strictly on `split=dev`**.
 
 | Baseline | Track | E2E Policy Acc (95% CI) | Coverage | Answered MAE (kcal) | WAPE | Item Macro-F1 (ans.) | Pair Strict Acc | Halluc. (`must_abstain`) | Abst. F1 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| **`B0_dummy_median`** | `closed_book` | 11.13% [8.59, 13.87] | 100.00% | 150.59 | 56.30% | 0.00% | 0.00% | 100.00% | 0.00% |
-| **`B1_exact_lexicon_kb`** | `kb_rag_bm25` | 19.73% [17.38, 21.88] | 29.30% | 78.61 | 29.43% | 88.38% | 0.00% | 1.67% | 24.53% |
-| **`B2_tfidf_kb`** | `kb_rag_bm25` | 58.59% [54.88, 62.30] | 93.75% | 275.20 | 101.98% | 77.80% | 54.72% | 48.33% | 50.41% |
+| **`B0_dummy_median`** | `closed_book` | 11.13% [8.59, 13.87] | 100.00% | 150.57 | 56.29% | 0.00% | 0.00% | 100.00% | 0.00% |
+| **`B1_exact_lexicon_kb`** | `kb_rag_bm25` | 20.12% [17.77, 22.46] | 29.49% | 60.77 | 22.82% | 88.45% | 0.00% | 1.67% | 24.58% |
+| **`B2_tfidf_kb`** | `kb_rag_bm25` | 64.84% [61.52, 68.55] | 97.46% | 72.67 | 26.96% | 78.71% | 58.49% | 56.67% | 52.53% |
 
-*Why is `B2_tfidf_kb` MAE high (275.20 kcal)?* Non-LLM lexical/TF-IDF matching fails catastrophically on **implausible quantities** (`5 кг масла`, `200 кг яблока`), **negations**, **recipe fractions**, and **volume-vs-mass density** — confirming this benchmark is **not** trivially solvable by naive KB lookup. *No fabricated LLM scores are published in v1.0.0; see `docs/HF_UPLOAD_GUIDE.md` to evaluate real LLMs.*
+*(In `v1.0.1`, three parser bugs in `scripts/run_baselines.py` were fixed: Russian decimal commas, fat `%` tokens misread as unit counts, and word numerals ≥20 multiplied by portion grams; `B2_tfidf_kb` threshold `0.28` was re-tuned strictly on `split=dev`.)*
+
+*Where does `B2_tfidf_kb` still fail?* Even after fixing baseline parsing, non-LLM TF-IDF lookup gets **`56.67%` hallucination rate on `must_abstain`**, **`58.49%` strict contrast-pair accuracy**, and **`64.84%` E2E policy accuracy**. Its largest remaining calorie errors come from **recipe scaling/fractions** (e.g. dividing a 4-container pot or 5-serving pan) and **compound multi-word dish names**. *No fabricated LLM scores are published in v1.0.1; see `docs/HF_UPLOAD_GUIDE.md` to evaluate real LLMs.*
 
 ---
 
@@ -139,7 +142,7 @@ python scripts/compare_runs.py baselines/results_B1_exact_lexicon_kb.json baseli
 ## Limitations & Responsible Use (P1 Roadmap)
 - **Not medical advice / not clinical-grade:** Do not use for insulin dosing or medical nutrition therapy without package verification and clinical oversight.
 - **No external primary IDs yet:** `USDA FDC ID` / Skurikhin-Tutelyan row links and measured `fiber_100g` / `ethanol_g` are planned for `v1.1.0` (P1).
-- **Synthetic / curated queries:** Zero real user food logs in v1.0.0; opt-in anonymized human logs with dual annotation (`Cohen's κ` / `ICC`) are planned for `v1.1.0`.
+- **Synthetic / curated queries:** Zero real user food logs in v1.0.1; opt-in anonymized human logs with dual annotation (`Cohen's κ` / `ICC`) are planned for `v1.1.0`.
 - **Public evaluation set:** `is_public_eval: true` — do not train or fine-tune models on `split=test`.
 - **Secondary factual values:** MIT license covers code, schemas, prompts, templates, and original compilation; nutrition facts are provided "as is".
 
@@ -150,10 +153,10 @@ python scripts/compare_runs.py baselines/results_B1_exact_lexicon_kb.json baseli
   author    = {Kuzmin, Vyacheslav Sergeevich},
   title     = {checksave-ru-nutrition-bench: Russian Nutrition, Household Units and Food-Logging Evaluation Benchmark},
   year      = {2026},
-  version   = {1.0.0},
+  version   = {1.0.1},
   publisher = {Hugging Face},
   url       = {https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench},
-  doi       = {10.5281/zenodo.25530785},
+  doi       = {10.5281/zenodo.25530784},
   note      = {Derived from Check Save (MIT): https://github.com/slavasayver/check-save}
 }
 ```

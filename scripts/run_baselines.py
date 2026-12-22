@@ -25,8 +25,15 @@ WORD_NUMS = {
     'треть': 1/3, 'четверть': 0.25, 'полтора': 1.5, 'полторы': 1.5,
     'один': 1.0, 'одна': 1.0, 'одно': 1.0, 'два': 2.0, 'две': 2.0, 'пару': 2.0, 'пара': 2.0,
     'три': 3.0, 'четыре': 4.0, 'пять': 5.0, 'шесть': 6.0,
-    'пятьдесят': 50.0, 'сто': 100.0, 'полтораста': 150.0, 'двести': 200.0,
+    'двадцать': 20.0, 'тридцать': 30.0, 'сорок': 40.0, 'пятьдесят': 50.0,
+    'шестьдесят': 60.0, 'семьдесят': 70.0, 'восемьдесят': 80.0, 'девяносто': 90.0,
+    'сто': 100.0, 'полтораста': 150.0, 'двести': 200.0,
     'триста': 300.0, 'четыреста': 400.0, 'пятьсот': 500.0,
+}
+_HUNDREDS_TENS = {
+    'сто', 'двести', 'триста', 'четыреста', 'пятьсот', 'полтораста',
+    'двадцать', 'тридцать', 'сорок', 'пятьдесят', 'шестьдесят',
+    'семьдесят', 'восемьдесят', 'девяносто',
 }
 
 def parse_qty_and_grams(seg, food, units_for_food):
@@ -45,22 +52,36 @@ def parse_qty_and_grams(seg, food, units_for_food):
     ml = re.search(r'(\d+(?:\.\d+)?)\s*л\b', sl)
     if ml:
         return float(ml.group(1)) * 1000.0
-    # Word numerals + unit match
+    # Strip fat/alcohol percentages (e.g. "30%", "2.5 %") so they are never misread as unit counts
+    sl_nopct = re.sub(r'\d+(?:\.\d+)?\s*%', ' ', sl)
+    # Word numerals (supports compound Russian gram counts like "сто восемьдесят")
     cnt = None
-    mnum = re.search(r'(\d+(?:\.\d+)?)', sl)
+    mnum = re.search(r'(\d+(?:\.\d+)?)', sl_nopct)
     if mnum:
         cnt = float(mnum.group(1))
     else:
-        for w, v in WORD_NUMS.items():
-            if re.search(rf'\b{w}\b', sl):
-                cnt = v
-                break
+        toks = re.findall(r'[а-яa-z]+', sl_nopct)
+        gram_sum = sum(WORD_NUMS[t] for t in toks if t in _HUNDREDS_TENS)
+        if gram_sum > 0:
+            cnt = gram_sum
+        else:
+            for w, v in WORD_NUMS.items():
+                if re.search(rf'\b{w}\b', sl_nopct):
+                    cnt = v
+                    break
+    # Explicit gram/ml word without digits (e.g. "двести грамм макарошек") -> treat as grams, not portions
+    if cnt is not None and cnt >= 20 and re.search(r'\b(?:г|гр|грамм(?:а|ов)?|мл|ml|g)\b', sl_nopct):
+        return cnt
     if units_for_food:
         for u in units_for_food:
             ul = u['unit_label_ru'].lower()
             us = u['unit_short_ru'].lower()
-            if (us and len(us) >= 2 and us in sl) or any(tok in sl for tok in ul.split() if len(tok) >= 3):
+            if (us and len(us) >= 2 and us in sl_nopct) or any(tok in sl_nopct for tok in ul.split() if len(tok) >= 3):
+                if cnt is not None and cnt >= 20:
+                    continue
                 return (cnt if cnt is not None else 1.0) * float(u['grams'])
+        if cnt is not None and cnt >= 20:
+            return cnt
         return (cnt if cnt is not None else 1.0) * float(units_for_food[0]['grams'])
     if cnt is not None and cnt >= 20:
         return cnt
@@ -85,7 +106,7 @@ def make_items_resp(items):
 
 def split_segments(query_ru):
     q = re.sub(r'^(?:на завтрак|завтрак:|утром съел|на обед|обед:|днем поел:|на ужин|ужин:|вечером|перекус:|перекусил:|после тренировки|запиши|съел|выпил|поел|взвесил)\s*', '', query_ru.strip(), flags=re.I)
-    parts = re.split(r'\s*(?:,|\+|\s+и\s+)\s*', q)
+    parts = re.split(r'\s*(?:,(?!\d)|\+|\s+и\s+)\s*', q)
     return [p.strip() for p in parts if len(p.strip()) >= 2]
 
 def predict_b0(dev_rows, test_rows):

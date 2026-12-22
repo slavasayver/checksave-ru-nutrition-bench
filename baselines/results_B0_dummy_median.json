@@ -16,16 +16,16 @@
       "atwater_self_consistency_rate_pct": 0.0
     },
     "nutrition_answered_only": {
-      "kcal_mae": 150.59,
+      "kcal_mae": 150.57,
       "kcal_mae_ci95": [
-        150.59,
-        139.18,
-        162.46
+        150.57,
+        139.15,
+        162.43
       ],
       "kcal_median_ae": 99.75,
       "kcal_p90_ae": 395.33,
-      "kcal_wape_pct": 56.3,
-      "kcal_smape_pct": 63.12,
+      "kcal_wape_pct": 56.29,
+      "kcal_smape_pct": 63.11,
       "kcal_acc_within_10pct": 11.45,
       "kcal_acc_within_20pct": 19.68,
       "kcal_acc_within_25kcal": 14.26,
@@ -98,7 +98,7 @@
       "abstention_ambiguous": 45.6,
       "asr_noise_and_colloquial_ru": 77.2,
       "dish_portions": 227.4,
-      "fat_pct_and_state_modifiers": 70.6,
+      "fat_pct_and_state_modifiers": 70.1,
       "household_units": 79.7,
       "multi_item_meal": 231.9,
       "negation_and_exclusions": 78.6,
@@ -5934,8 +5934,8 @@
       "policy": "exact_or_estimable",
       "pair_id": "fat_003",
       "within_pol": 0.0,
-      "kcal_err": 90.5,
-      "gold_kcal": 80.0,
+      "kcal_err": 88.1,
+      "gold_kcal": 82.4,
       "item_f1": 0.0,
       "abst_correct": 1.0
     },
@@ -5945,8 +5945,8 @@
       "policy": "exact_or_estimable",
       "pair_id": "fat_003",
       "within_pol": 1.0,
-      "kcal_err": 10.5,
-      "gold_kcal": 160.0,
+      "kcal_err": 5.7,
+      "gold_kcal": 164.8,
       "item_f1": 0.0,
       "abst_correct": 1.0
     },
