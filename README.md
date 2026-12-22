@@ -38,6 +38,8 @@ configs:
 
 # checksave-ru-nutrition-bench (`v1.0.0`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25530785.svg)](https://doi.org/10.5281/zenodo.25530785)
+
 **Russian Nutrition Knowledge Base, Household Unit Conversions & Structured-Output LLM Evaluation Benchmark** derived from the open-source offline tracker **[Check Save](https://github.com/slavasayver/check-save)** (`v1.2.5` release / `v1.2.6` main, MIT).
 
 Author: **Vyacheslav Sergeevich Kuzmin (Кузьмин Вячеслав Сергеевич, `slavasayver`)**
@@ -151,10 +153,10 @@ python scripts/compare_runs.py baselines/results_B1_exact_lexicon_kb.json baseli
   version   = {1.0.0},
   publisher = {Hugging Face},
   url       = {https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench},
+  doi       = {10.5281/zenodo.25530785},
   note      = {Derived from Check Save (MIT): https://github.com/slavasayver/check-save}
 }
 ```
-*(After creating the GitHub release `v1.0.0` and enabling Zenodo integration, replace this note with the real minted DOI `10.5281/zenodo.XXXXXXX`.)*
 
 ## Links
 - Live App: **[Check Save (GitHub, MIT)](https://github.com/slavasayver/check-save)** · [Web/PWA](https://slavasayver.github.io/check-save/) · [Itch.io](https://slavasayver.itch.io/check-save)
