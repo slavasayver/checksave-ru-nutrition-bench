@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.1.0] — 2026-12-23 (First Real LLM Runs on `split=test`)
+
+### Added
+- **First full LLM evaluation (`qwen2.5:7b-ollama-q4`, `split=test`, `n=572`, `0` empty responses)** on both tracks: `closed_book` and `kb_rag_bm25` (`Ollama Q4_K_M`, `temperature=0.0`, `max_tokens=768`, `timeout=120`, Google Colab `Tesla T4`, native prompts/retriever from `scripts/eval_llm.py`). Artifacts in `runs/`: `preds_qwen25_7b_closed.jsonl`, `preds_qwen25_7b_rag.jsonl`, `results_qwen25_7b_closed.json`, `results_qwen25_7b_rag.json` (`runs/` is intentionally kept outside `data/` to preserve HF Parquet Viewer compatibility).
+  - `closed_book`: E2E policy acc `21.68%` [`18.16`, `25.2`], coverage `80.47%`, answered MAE `78.97 kcal`, median AE `52.2`, WAPE `29.26%`, item Macro-F1 `89.82%`, pair strict acc `3.77%`, hallucination on `must_abstain` `11.67%`, abstention F1 `49.77%`, raw/schema valid `99.3%` / `97.73%`, matched-item grams MAE `3.33 g`, Atwater self-consistency `73.23%`.
+  - `kb_rag_bm25`: E2E policy acc `50.0%` [`45.9`, `53.91`], coverage `96.48%`, answered MAE `77.67 kcal`, median AE `18.55`, WAPE `29.5%`, item Macro-F1 `95.02%`, pair strict acc `37.74%`, hallucination on `must_abstain` `70.0%`, abstention F1 `37.5%`, raw/schema valid `97.2%` / `97.55%`, matched-item grams MAE `5.36 g`, Atwater self-consistency `65.22%`.
+- **Paired comparisons (`scripts/compare_runs.py`, paired bootstrap `n_boot=2000`, `shared_examples=572`, B − A):**
+  - `B2_tfidf_kb` vs `qwen2.5:7b kb_rag_bm25`: E2E `-14.844` pp [`-20.117`, `-9.57`] (`p=0.0005`, `n=512`), item Macro-F1 `+14.971` pp [`11.631`, `18.253`] (`p=0.0005`, `n=512`), abstention-decision acc `-2.273` pp [`-4.55`, `0.175`] (`p=0.082`, `n=572`), shared-answered WAPE `+1.455` pp [`-4.7`, `7.222`] (`p=0.6372`, `n=473`).
+  - `qwen2.5:7b closed_book` vs `kb_rag_bm25`: E2E `+28.32` pp [`22.852`, `33.594`] (`p=0.0005`, `n=512`), item Macro-F1 `+19.408` pp [`15.322`, `23.5`] (`p=0.0005`, `n=512`), abstention-decision acc `+8.217` pp [`4.021`, `12.587`] (`p=0.001`, `n=572`), shared-answered WAPE `-0.687` pp [`-5.477`, `3.833`] (`p=0.7711`, `n=390`).
+- **README:** added `LLM Leaderboard (split=test, n=572)` with full metrics, run conditions and paired comparisons; added Error Analysis from real `preds_qwen25_7b_rag.jsonl` predictions; version bumped to `1.1.0`.
+
+### Changed / Fixed
+- **Removed the promise of «opt-in anonymized human logs from Check Save»** from `Limitations & Responsible Use`: Check Save is 100% offline with no telemetry or log collection. Extending the benchmark to real logs is possible only via independent public datasets or voluntarily donated logs with dual annotation (`Cohen's κ` / `ICC`), never by collecting data from Check Save.
+- **Metadata bump:** `CITATION.cff` and `croissant.json` updated to `version: "1.1.0"` / `date-released` / `datePublished: "2026-12-23"` (Concept DOI `10.5281/zenodo.25530784` kept; `10.5281/zenodo.25530785` remains the `v1.0.0` archive); `scripts/validate.py` report heading updated; `checksums.sha256` regenerated.
+
 ## [1.0.1] — 2026-12-22 (P1 Audit Fixes)
 
 ### Fixed
