@@ -8,6 +8,7 @@ license: MIT
 authors:
   - family-names: "Kuzmin"
     given-names: "Vyacheslav Sergeevich"
+    orcid: "https://orcid.org/0009-0001-1451-4550"
     alias: "slavasayver"
     website: "https://slavasayver.github.io/"
 repository-code: "https://github.com/slavasayver/checksave-ru-nutrition-bench"
