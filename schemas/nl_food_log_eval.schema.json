@@ -1,0 +1,260 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench/raw/main/schemas/nl_food_log_eval.schema.json",
+  "title": "nl_food_log_eval row schema (v1.0)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "split",
+    "is_public_eval",
+    "category",
+    "difficulty",
+    "expected_policy",
+    "data_origin",
+    "template_id",
+    "pair_id",
+    "query_ru",
+    "needs_clarification",
+    "clarification_reason",
+    "clarification_questions",
+    "default_assumptions",
+    "kb_name_overlap_ratio",
+    "tolerance_kcal_abs",
+    "tolerance_kcal_rel_pct",
+    "expected_items",
+    "expected_totals",
+    "adversarial_tags",
+    "notes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^eval_[0-9]{4}$"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "test"
+      ]
+    },
+    "is_public_eval": {
+      "const": true
+    },
+    "category": {
+      "enum": [
+        "single_exact_grams",
+        "raw_vs_cooked_trap",
+        "household_units",
+        "dish_portions",
+        "multi_item_meal",
+        "synonyms_slang_typos",
+        "zero_and_modifiers",
+        "abstention_ambiguous",
+        "negation_and_exclusions",
+        "recipe_scaling_fractions",
+        "volume_vs_mass_density",
+        "fat_pct_and_state_modifiers",
+        "asr_noise_and_colloquial_ru",
+        "invalid_and_out_of_scope"
+      ]
+    },
+    "difficulty": {
+      "enum": [
+        "easy",
+        "medium",
+        "hard"
+      ]
+    },
+    "expected_policy": {
+      "enum": [
+        "exact_or_estimable",
+        "soft_defaultable",
+        "must_abstain"
+      ]
+    },
+    "data_origin": {
+      "enum": [
+        "template_generated_from_kb",
+        "ai_authored_curated_adversarial",
+        "legacy_v1_migrated"
+      ]
+    },
+    "template_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pair_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "query_ru": {
+      "type": "string",
+      "minLength": 1
+    },
+    "needs_clarification": {
+      "type": "boolean"
+    },
+    "clarification_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "missing_weight_and_portion_size",
+        "missing_dish_composition",
+        "missing_raw_vs_cooked_state",
+        "missing_fat_or_sugar_variant",
+        "missing_external_context",
+        "ambiguous_entity",
+        "implausible_quantity_confirm",
+        "out_of_scope_non_food"
+      ]
+    },
+    "clarification_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "default_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kb_name_overlap_ratio": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "tolerance_kcal_abs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "tolerance_kcal_rel_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "expected_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "food_id",
+          "name_ru",
+          "cooking_state",
+          "quantity_expr",
+          "grams",
+          "unit_id",
+          "kcal",
+          "protein_g",
+          "fat_g",
+          "carbs_g",
+          "is_modifier_zero"
+        ],
+        "properties": {
+          "food_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name_ru": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cooking_state": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity_expr": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grams": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unit_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kcal": {
+            "type": "number",
+            "minimum": 0
+          },
+          "protein_g": {
+            "type": "number",
+            "minimum": 0
+          },
+          "fat_g": {
+            "type": "number",
+            "minimum": 0
+          },
+          "carbs_g": {
+            "type": "number",
+            "minimum": 0
+          },
+          "is_modifier_zero": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "expected_totals": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "grams",
+        "kcal",
+        "protein_g",
+        "fat_g",
+        "carbs_g"
+      ],
+      "properties": {
+        "grams": {
+          "type": "number",
+          "minimum": 0
+        },
+        "kcal": {
+          "type": "number",
+          "minimum": 0
+        },
+        "protein_g": {
+          "type": "number",
+          "minimum": 0
+        },
+        "fat_g": {
+          "type": "number",
+          "minimum": 0
+        },
+        "carbs_g": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "adversarial_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,505 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileObject": "cr:fileObject",
+    "fileProperty": "cr:fileProperty",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "name": "checksave-ru-nutrition-bench",
+  "alternateName": "Check Save Russian Nutrition, Household Units and Food-Logging Benchmark",
+  "version": "1.0.0",
+  "isLiveDataset": false,
+  "datePublished": "2026-12-24",
+  "inLanguage": [
+    "ru",
+    "en"
+  ],
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench",
+  "sameAs": "https://github.com/slavasayver/checksave-ru-nutrition-bench",
+  "citeAs": "@dataset{kuzmin2026checksavebench, author = {Kuzmin, Vyacheslav Sergeevich}, title = {checksave-ru-nutrition-bench: Russian Nutrition, Household Units and Food-Logging Evaluation Benchmark}, year = {2026}, version = {1.0.0}, publisher = {Hugging Face}, url = {https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench}}",
+  "description": "Validated bilingual (RU/EN) nutrition knowledge base (1,210 foods & dishes), Russian household unit conversions (1,370 rows), and 803 natural-language Russian food-logging evaluation cases with template-disjoint dev/test splits.",
+  "rai:dataCollection": "Composite reference nutrition estimates curated for Check Save (MIT) with AI-assisted compilation and programmatic validation (Atwater + TR TS 022/2011). Evaluation split combines template-generated queries over foods_kb and AI-authored curated adversarial cases. Zero human dietitian annotation and zero scraped user diaries/PII.",
+  "creator": {
+    "@type": "sc:Person",
+    "name": "Vyacheslav Sergeevich Kuzmin",
+    "alternateName": "slavasayver",
+    "url": "https://slavasayver.github.io/"
+  },
+  "keywords": [
+    "russian",
+    "nutrition",
+    "benchmark",
+    "structured-output",
+    "household-units",
+    "hallucination-resistance",
+    "evaluation"
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "foods_kb_jsonl",
+      "name": "data/foods_kb.jsonl",
+      "contentUrl": "data/foods_kb.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "e326ae753111a043d3b8cd517d29d765661c63c097ded4cef1c72a02fe8303c8",
+      "contentSize": "1052435 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "household_units_jsonl",
+      "name": "data/household_units.jsonl",
+      "contentUrl": "data/household_units.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "e198a621998e531c2736188bd82234217495d10cb32b08e5c5056d58b79c9f4c",
+      "contentSize": "964105 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "nl_food_log_eval_dev_jsonl",
+      "name": "data/nl_food_log_eval_dev.jsonl",
+      "contentUrl": "data/nl_food_log_eval_dev.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "6d310c5fc1d6059707280e1ed92a3e0329fff433662ea0bd5c8d7289d3062dcf",
+      "contentSize": "245738 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "nl_food_log_eval_test_jsonl",
+      "name": "data/nl_food_log_eval_test.jsonl",
+      "contentUrl": "data/nl_food_log_eval_test.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "3911ed19634f3b308583d087579af14760bacb190654394af6e4516765eaf890",
+      "contentSize": "630857 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "foods_kb_csv",
+      "name": "data/foods_kb.csv",
+      "contentUrl": "data/foods_kb.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "44893ac293b3ea176e30fa9d38ae6ac02e62d7e01170fcad08dc12d1ae62529f",
+      "contentSize": "394640 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "household_units_csv",
+      "name": "data/household_units.csv",
+      "contentUrl": "data/household_units.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "a3dd4a101f30389d375121f4ecd018c7ced1dd1199d0de54a13ca4034a0d7c08",
+      "contentSize": "321141 B"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "nl_food_log_eval_csv",
+      "name": "data/nl_food_log_eval.csv",
+      "contentUrl": "data/nl_food_log_eval.csv",
+      "encodingFormat": "text/csv",
+      "sha256": "0b82c9f93505e0e8a0c294c9708c4e63cd287f2806e6d9618508e12d700072c3",
+      "contentSize": "542622 B"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "foods_kb",
+      "key": {
+        "@id": "foods_kb/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/mode",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "mode"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/category",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/cooking_state",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "cooking_state"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/name_ru",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "name_ru"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/name_en",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "name_en"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/kcal_100g",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "kcal_100g"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/protein_100g",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "protein_100g"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/fat_100g",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "fat_100g"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/carbs_100g",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "carbs_100g"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/atwater_status",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "atwater_status"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/carb_convention",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "carb_convention"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "foods_kb/uncertainty_kcal_pct",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "foods_kb_jsonl"
+            },
+            "extract": {
+              "column": "uncertainty_kcal_pct"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "household_units",
+      "key": {
+        "@id": "household_units/unit_id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "household_units/unit_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "household_units_jsonl"
+            },
+            "extract": {
+              "column": "unit_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "household_units/food_id",
+          "dataType": "sc:Text",
+          "references": {
+            "field": {
+              "@id": "foods_kb/id"
+            }
+          },
+          "source": {
+            "fileObject": {
+              "@id": "household_units_jsonl"
+            },
+            "extract": {
+              "column": "food_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "household_units/measurement_type",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "household_units_jsonl"
+            },
+            "extract": {
+              "column": "measurement_type"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "household_units/unit_label_ru",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "household_units_jsonl"
+            },
+            "extract": {
+              "column": "unit_label_ru"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "household_units/grams",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "household_units_jsonl"
+            },
+            "extract": {
+              "column": "grams"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "household_units/kcal_per_unit",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "household_units_jsonl"
+            },
+            "extract": {
+              "column": "kcal_per_unit"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "nl_food_log_eval_test",
+      "key": {
+        "@id": "nl_food_log_eval_test/id"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_test/id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_test_jsonl"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_test/split",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_test_jsonl"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_test/category",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_test_jsonl"
+            },
+            "extract": {
+              "column": "category"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_test/expected_policy",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_test_jsonl"
+            },
+            "extract": {
+              "column": "expected_policy"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_test/query_ru",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_test_jsonl"
+            },
+            "extract": {
+              "column": "query_ru"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "nl_food_log_eval_test/needs_clarification",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "nl_food_log_eval_test_jsonl"
+            },
+            "extract": {
+              "column": "needs_clarification"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

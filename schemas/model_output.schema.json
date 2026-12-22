@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench/raw/main/schemas/model_output.schema.json",
+  "title": "Evaluated LLM output contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "needs_clarification",
+    "items",
+    "total_kcal",
+    "total_protein_g",
+    "total_fat_g",
+    "total_carbs_g"
+  ],
+  "properties": {
+    "needs_clarification": {
+      "type": "boolean"
+    },
+    "clarification_question": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name_ru",
+          "grams",
+          "kcal",
+          "protein_g",
+          "fat_g",
+          "carbs_g"
+        ],
+        "properties": {
+          "name_ru": {
+            "type": "string",
+            "minLength": 1
+          },
+          "food_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "grams": {
+            "type": "number",
+            "minimum": 0
+          },
+          "cooking_state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kcal": {
+            "type": "number",
+            "minimum": 0
+          },
+          "protein_g": {
+            "type": "number",
+            "minimum": 0
+          },
+          "fat_g": {
+            "type": "number",
+            "minimum": 0
+          },
+          "carbs_g": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "total_kcal": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "total_protein_g": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "total_fat_g": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "total_carbs_g": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "needs_clarification": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "total_kcal": {
+            "type": "number",
+            "minimum": 0
+          },
+          "total_protein_g": {
+            "type": "number",
+            "minimum": 0
+          },
+          "total_fat_g": {
+            "type": "number",
+            "minimum": 0
+          },
+          "total_carbs_g": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  ]
+}

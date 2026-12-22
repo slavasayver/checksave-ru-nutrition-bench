@@ -1,0 +1,39 @@
+{
+  "upload_type": "dataset",
+  "title": "checksave-ru-nutrition-bench: Russian Nutrition, Household Units and Food-Logging Evaluation Benchmark",
+  "publication_date": "2026-12-24",
+  "creators": [
+    {
+      "name": "Kuzmin, Vyacheslav Sergeevich",
+      "affiliation": "Independent Researcher / Check Save (slavasayver)"
+    }
+  ],
+  "description": "Open-source bilingual (RU/EN) nutrition knowledge base (1,210 foods & dishes), Russian household unit conversions (1,370 rows), and 803 natural-language Russian food-logging evaluation cases (template-disjoint dev/test splits) including raw-vs-cooked pairs, negations, recipe fractions, volume-vs-mass density traps, fat/sugar contrast pairs, ASR noise, and abstention/out-of-scope checks. Derived from Check Save (MIT).",
+  "license": "MIT",
+  "language": "rus",
+  "access_right": "open",
+  "keywords": [
+    "russian",
+    "nlp",
+    "nutrition",
+    "calories",
+    "benchmark",
+    "structured-output",
+    "household-units",
+    "evaluation",
+    "hallucination-resistance",
+    "check-save"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/slavasayver/check-save",
+      "relation": "isDerivedFrom",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench",
+      "relation": "isIdenticalTo",
+      "resource_type": "dataset"
+    }
+  ]
+}

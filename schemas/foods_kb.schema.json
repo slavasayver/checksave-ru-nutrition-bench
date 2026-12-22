@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench/raw/main/schemas/foods_kb.schema.json",
+  "title": "foods_kb row schema (v1.0)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "schema_version",
+    "mode",
+    "category",
+    "cooking_state",
+    "name_ru",
+    "name_en",
+    "kcal_100g",
+    "protein_100g",
+    "fat_100g",
+    "carbs_100g",
+    "fiber_100g",
+    "fiber_status",
+    "macro_sum_g_100g",
+    "atwater_kcal_100g",
+    "atwater_diff_kcal",
+    "atwater_rel_err_pct",
+    "atwater_status",
+    "energy_check_standard",
+    "carb_convention",
+    "high_fiber_sensitivity",
+    "source_basis",
+    "data_origin",
+    "uncertainty_kcal_pct",
+    "is_zero_calorie",
+    "calorie_density_flag",
+    "has_household_units",
+    "has_dish_portions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "mode": {
+      "enum": [
+        "exact",
+        "dish"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cooking_state": {
+      "enum": [
+        "raw",
+        "dry",
+        "dried",
+        "boiled_or_cooked",
+        "fried",
+        "grilled",
+        "baked",
+        "steamed",
+        "stewed",
+        "smoked",
+        "canned_or_preserved",
+        "beverage",
+        "fresh_or_ready",
+        "prepared_dish"
+      ]
+    },
+    "name_ru": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name_en": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kcal_100g": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 920
+    },
+    "protein_100g": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "fat_100g": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "carbs_100g": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "fiber_100g": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "fiber_status": {
+      "const": "not_provided_in_v1"
+    },
+    "macro_sum_g_100g": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 102
+    },
+    "atwater_kcal_100g": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 950
+    },
+    "atwater_diff_kcal": {
+      "type": "number"
+    },
+    "atwater_rel_err_pct": {
+      "type": "number",
+      "minimum": 0
+    },
+    "atwater_status": {
+      "enum": [
+        "pass",
+        "exempt_alcohol_ethanol",
+        "exempt_fiber_or_total_carbs",
+        "exempt_organic_acids",
+        "exempt_polyols_sweeteners",
+        "review"
+      ]
+    },
+    "energy_check_standard": {
+      "const": "atwater_4_9_4_plus_trts022_exemptions"
+    },
+    "carb_convention": {
+      "enum": [
+        "usda_total_incl_fiber",
+        "ru_available_excl_fiber",
+        "mixed_unverified",
+        "not_applicable"
+      ]
+    },
+    "high_fiber_sensitivity": {
+      "type": "boolean"
+    },
+    "source_basis": {
+      "enum": [
+        "reference_composite_usda_ru_ai_assisted",
+        "typical_ru_retail_label_composite",
+        "recipe_derived_checksave_dish"
+      ]
+    },
+    "data_origin": {
+      "const": "checksave_kb_ai_assisted_validated"
+    },
+    "uncertainty_kcal_pct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50
+    },
+    "is_zero_calorie": {
+      "type": "boolean"
+    },
+    "calorie_density_flag": {
+      "enum": [
+        "ok",
+        "watch_dry_low_kcal",
+        "watch_cooked_high_kcal",
+        "watch_beverage_high_kcal"
+      ]
+    },
+    "has_household_units": {
+      "type": "boolean"
+    },
+    "has_dish_portions": {
+      "type": "boolean"
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench/raw/main/schemas/household_units.schema.json",
+  "title": "household_units row schema (v1.0)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "unit_id",
+    "schema_version",
+    "food_id",
+    "food_name_ru",
+    "food_name_en",
+    "category",
+    "kind",
+    "measurement_type",
+    "unit_label_ru",
+    "unit_label_en",
+    "unit_short_ru",
+    "unit_short_en",
+    "grams",
+    "nominal_weight_g",
+    "nominal_volume_ml",
+    "density_g_per_ml",
+    "weight_min_g",
+    "weight_max_g",
+    "is_ambiguous_without_size",
+    "region_convention",
+    "step",
+    "kcal_per_unit",
+    "protein_per_unit",
+    "fat_per_unit",
+    "carbs_per_unit"
+  ],
+  "properties": {
+    "unit_id": {
+      "type": "string",
+      "pattern": "^u_[0-9]{4}$"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "food_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "food_name_ru": {
+      "type": "string",
+      "minLength": 1
+    },
+    "food_name_en": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "household_unit",
+        "dish_portion"
+      ]
+    },
+    "measurement_type": {
+      "enum": [
+        "mass",
+        "volume",
+        "piece",
+        "package",
+        "spoon_measure",
+        "dish_portion",
+        "scoop"
+      ]
+    },
+    "unit_label_ru": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit_label_en": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit_short_ru": {
+      "type": "string"
+    },
+    "unit_short_en": {
+      "type": "string"
+    },
+    "grams": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 5000
+    },
+    "nominal_weight_g": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 5000
+    },
+    "nominal_volume_ml": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0,
+      "maximum": 5000
+    },
+    "density_g_per_ml": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0.1,
+      "maximum": 3.0
+    },
+    "weight_min_g": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 5000
+    },
+    "weight_max_g": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 6000
+    },
+    "is_ambiguous_without_size": {
+      "type": "boolean"
+    },
+    "region_convention": {
+      "enum": [
+        "ru_gost_category",
+        "ru_retail_typical",
+        "culinary_standard",
+        "heuristic_average"
+      ]
+    },
+    "step": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100
+    },
+    "kcal_per_unit": {
+      "type": "number",
+      "minimum": 0
+    },
+    "protein_per_unit": {
+      "type": "number",
+      "minimum": 0
+    },
+    "fat_per_unit": {
+      "type": "number",
+      "minimum": 0
+    },
+    "carbs_per_unit": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

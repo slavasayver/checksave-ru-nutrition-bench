@@ -1,0 +1,234 @@
+{
+  "counts": {
+    "foods_kb": 1210,
+    "household_units": 1370,
+    "nl_food_log_eval": 803,
+    "dev": 231,
+    "test": 572,
+    "complete_contrast_pairs": 69
+  },
+  "foods_kb_stats": {
+    "atwater_status": {
+      "pass": 1199,
+      "exempt_fiber_or_total_carbs": 1,
+      "exempt_alcohol_ethanol": 6,
+      "exempt_polyols_sweeteners": 2,
+      "exempt_organic_acids": 2
+    },
+    "carb_convention": {
+      "mixed_unverified": 987,
+      "usda_total_incl_fiber": 34,
+      "not_applicable": 189
+    },
+    "calorie_density_flag": {
+      "ok": 1206,
+      "watch_dry_low_kcal": 4
+    },
+    "kcal_quantiles_p1_p5_p50_p95_p99": [
+      14.0,
+      26.5,
+      162.0,
+      517.6,
+      745.3
+    ],
+    "atwater_diff_quantiles": [
+      -43.4,
+      -14.3,
+      0.2,
+      6.1,
+      13.5
+    ],
+    "near_duplicate_pairs_cos_ge_088_count": 25,
+    "near_duplicate_top15": [
+      {
+        "a": "milk_lactose_free_1_5",
+        "a_ru": "Молоко безлактозное 1.5%",
+        "b": "milk_lactose_free_2_5",
+        "b_ru": "Молоко безлактозное 2.5%",
+        "cosine": 0.981
+      },
+      {
+        "a": "greek_yogurt_2",
+        "a_ru": "Йогурт греческий 2%",
+        "b": "greek_yogurt_5",
+        "b_ru": "Йогурт греческий 5%",
+        "cosine": 0.978
+      },
+      {
+        "a": "soft_curd_0",
+        "a_ru": "Творог мягкий 0%",
+        "b": "soft_curd_5",
+        "b_ru": "Творог мягкий 5%",
+        "cosine": 0.97
+      },
+      {
+        "a": "milk_15",
+        "a_ru": "Молоко 1.5%",
+        "b": "milk_1",
+        "b_ru": "Молоко 1%",
+        "cosine": 0.97
+      },
+      {
+        "a": "ryazhenka_4",
+        "a_ru": "Ряженка 4%",
+        "b": "ryazhenka_25",
+        "b_ru": "Ряженка 2.5%",
+        "cosine": 0.946
+      },
+      {
+        "a": "cottage_2",
+        "a_ru": "Творог 2%",
+        "b": "cottage_5",
+        "b_ru": "Творог 5%",
+        "cosine": 0.94
+      },
+      {
+        "a": "cottage_5",
+        "a_ru": "Творог 5%",
+        "b": "cottage_1",
+        "b_ru": "Творог 1%",
+        "cosine": 0.928
+      },
+      {
+        "a": "cottage_5",
+        "a_ru": "Творог 5%",
+        "b": "cottage_4",
+        "b_ru": "Творог 4%",
+        "cosine": 0.928
+      },
+      {
+        "a": "cottage_2",
+        "a_ru": "Творог 2%",
+        "b": "cottage_1",
+        "b_ru": "Творог 1%",
+        "cosine": 0.921
+      },
+      {
+        "a": "cottage_2",
+        "a_ru": "Творог 2%",
+        "b": "cottage_4",
+        "b_ru": "Творог 4%",
+        "cosine": 0.921
+      },
+      {
+        "a": "kefir_1",
+        "a_ru": "Кефир 1%",
+        "b": "kefir_25",
+        "b_ru": "Кефир 2.5%",
+        "cosine": 0.917
+      },
+      {
+        "a": "tuna_canned_water",
+        "a_ru": "Тунец консервированный в с/с",
+        "b": "tuna_canned_oil",
+        "b_ru": "Тунец консервированный в масле",
+        "cosine": 0.915
+      },
+      {
+        "a": "milk_05",
+        "a_ru": "Молоко 0.5%",
+        "b": "milk_25",
+        "b_ru": "Молоко 2.5%",
+        "cosine": 0.913
+      },
+      {
+        "a": "milk_15",
+        "a_ru": "Молоко 1.5%",
+        "b": "milk_25",
+        "b_ru": "Молоко 2.5%",
+        "cosine": 0.91
+      },
+      {
+        "a": "cottage_1",
+        "a_ru": "Творог 1%",
+        "b": "cottage_4",
+        "b_ru": "Творог 4%",
+        "cosine": 0.909
+      }
+    ]
+  },
+  "household_units_stats": {
+    "liquid_density_count": 237,
+    "density_min_p50_max": [
+      0.625,
+      1.0,
+      1.4
+    ]
+  },
+  "eval_stats": {
+    "exact_query_duplicates": 0,
+    "dev_test_template_overlap": 0,
+    "cross_split_jaccard_ge_085_count": 0,
+    "cross_split_jaccard_sample": [],
+    "unique_templates": 344,
+    "top5_templates": [
+      [
+        "tpl_hu_num_short",
+        77
+      ],
+      [
+        "tpl_meal_dn_pref",
+        29
+      ],
+      [
+        "tpl_meal_snack",
+        28
+      ],
+      [
+        "tpl_meal_bare",
+        27
+      ],
+      [
+        "tpl_meal_bf_pref",
+        27
+      ]
+    ],
+    "distinct_2": 0.464,
+    "distinct_3": 0.6089,
+    "distinct_4": 0.6658,
+    "first2_token_norm_entropy": 0.8652,
+    "kb_food_coverage_pct": 29.7,
+    "kb_unit_coverage_pct": 14.0,
+    "mean_kb_name_overlap_by_category": {
+      "abstention_ambiguous": 0.044,
+      "asr_noise_and_colloquial_ru": 0.674,
+      "dish_portions": 1.0,
+      "fat_pct_and_state_modifiers": 0.72,
+      "household_units": 0.835,
+      "multi_item_meal": 0.635,
+      "negation_and_exclusions": 0.461,
+      "raw_vs_cooked_trap": 0.725,
+      "recipe_scaling_fractions": 0.685,
+      "single_exact_grams": 1.0,
+      "synonyms_slang_typos": 0.642,
+      "volume_vs_mass_density": 0.8,
+      "zero_and_modifiers": 0.79
+    },
+    "by_category": {
+      "single_exact_grams": 80,
+      "household_units": 125,
+      "dish_portions": 65,
+      "multi_item_meal": 137,
+      "synonyms_slang_typos": 72,
+      "zero_and_modifiers": 36,
+      "abstention_ambiguous": 60,
+      "raw_vs_cooked_trap": 96,
+      "negation_and_exclusions": 25,
+      "recipe_scaling_fractions": 25,
+      "volume_vs_mass_density": 20,
+      "fat_pct_and_state_modifiers": 22,
+      "asr_noise_and_colloquial_ru": 22,
+      "invalid_and_out_of_scope": 18
+    },
+    "by_difficulty": {
+      "easy": 145,
+      "medium": 302,
+      "hard": 356
+    },
+    "by_policy": {
+      "exact_or_estimable": 715,
+      "must_abstain": 79,
+      "soft_defaultable": 9
+    }
+  }
+}
