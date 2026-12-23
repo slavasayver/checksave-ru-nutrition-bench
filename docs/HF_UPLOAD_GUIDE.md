@@ -64,7 +64,7 @@ Compare your `croissant.json` with HF's auto-generated version:
 python scripts/eval_llm.py --mode closed_book --base-url http://localhost:11434/v1 --model qwen2.5:7b --split test --out results_qwen7b_closed.json
 
 # Track B1 (BM25/char-TF-IDF RAG) on OpenRouter free tier
-API_KEY=$OPENROUTER_KEY python scripts/eval_llm.py --mode kb_rag_bm25 --base-url https://openrouter.ai/api/v1 --model meta-llama/llama-3.3-70b-instruct:free --split test --out results_llama70b_rag.json
+API_KEY=$OPENROUTER_KEY python scripts/eval_llm.py --mode kb_rag_tfidf --base-url https://openrouter.ai/api/v1 --model meta-llama/llama-3.3-70b-instruct:free --split test --out results_llama70b_rag.json
 
 # Paired bootstrap significance test
 python scripts/compare_runs.py results_qwen7b_closed.json results_llama70b_rag.json

@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.1] — 2026-12-23 (Transparency & Naming Audit Fixes)
+
+### Fixed
+- **Explicit denominators in `README.md`:** both `Baselines` and `LLM Leaderboard` tables now separate `Overall E2E (n=572)` from `Answerable E2E (n=512)` and label every metric denominator. Overall E2E was computed directly from `per_example`: `B0 57/572 = 9.97%`, `B1 162/572 = 28.32%`, `B2 358/572 = 62.59%`, `qwen2.5:7b closed_book 164/572 = 28.67%`, `qwen2.5:7b kb_rag_tfidf 274/572 = 47.90%`.
+- **Honest track name (`scripts/eval_llm.py`):** added canonical `--mode kb_rag_tfidf`; retained `kb_rag_bm25` as a backward-compatible CLI alias to the same char-TF-IDF retriever and scoring path. Existing `runs/*.json` and baseline JSONs were not rewritten; README notes the legacy alias.
+- **Retriever recall corrected from run JSON:** `Recall@12 = 93.36%` (from `runs/results_qwen25_7b_rag.json`; previously `93.25%` in README prose).
+- **KB wording and canary:** replaced `reference KB` with `composite KB` and added an explicit disclosure that `foods_kb` / `household_units` are an AI-assisted composite base with no external primary FDC IDs and no dietitian verification. Removed the top canary alert and kept one calm technical contamination marker line under Limitations.
+- **Zenodo metadata (`.zenodo.json`):** `publication_date` set to `2026-12-23`, affiliation changed to `Independent Developer (Check Save / slavasayver)`, and author ORCID `0009-0001-1451-4550` added.
+- **Metadata bump:** `README.md`, `CITATION.cff`, `croissant.json`, `docs/HF_UPLOAD_GUIDE.md`, and `scripts/validate.py` report heading updated to `v1.1.1`; canary preserved.
+
 ## [1.1.0] — 2026-12-23 (First Real LLM Runs on `split=test`)
 
 ### Added

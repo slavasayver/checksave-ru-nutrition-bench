@@ -1,11 +1,12 @@
 {
   "upload_type": "dataset",
   "title": "checksave-ru-nutrition-bench: Russian Nutrition, Household Units and Food-Logging Evaluation Benchmark",
-  "publication_date": "2026-12-24",
+  "publication_date": "2026-12-23",
   "creators": [
     {
       "name": "Kuzmin, Vyacheslav Sergeevich",
-      "affiliation": "Independent Researcher / Check Save (slavasayver)"
+      "affiliation": "Independent Developer (Check Save / slavasayver)",
+      "orcid": "0009-0001-1451-4550"
     }
   ],
   "description": "Open-source bilingual (RU/EN) nutrition knowledge base (1,210 foods & dishes), Russian household unit conversions (1,370 rows), and 803 natural-language Russian food-logging evaluation cases (template-disjoint dev/test splits) including raw-vs-cooked pairs, negations, recipe fractions, volume-vs-mass density traps, fat/sugar contrast pairs, ASR noise, and abstention/out-of-scope checks. Derived from Check Save (MIT).",

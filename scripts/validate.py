@@ -408,7 +408,7 @@ def main():
     open(os.path.join(REPORTS, 'quality_audit.json'), 'w', encoding='utf-8', newline='\n').write(json.dumps(audit, ensure_ascii=False, indent=2) + '\n')
 
     md = [
-        "# Quality Audit Report — `checksave-ru-nutrition-bench` v1.1.0\n",
+        "# Quality Audit Report — `checksave-ru-nutrition-bench` v1.1.1\n",
         f"- **foods_kb:** {len(foods)} rows | Atwater: `{audit['foods_kb_stats']['atwater_status']}`",
         f"- **household_units:** {len(units)} rows | Liquid density range (g/ml): `{audit['household_units_stats']['density_min_p50_max']}`",
         f"- **nl_food_log_eval:** {len(evals)} rows (`dev={len(eval_dev)}`, `test={len(eval_test)}`, `{len(pairs_cnt)}` complete contrast pairs)",

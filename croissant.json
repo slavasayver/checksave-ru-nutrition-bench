@@ -50,7 +50,7 @@
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "checksave-ru-nutrition-bench",
   "alternateName": "Check Save Russian Nutrition, Household Units and Food-Logging Benchmark",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "isLiveDataset": false,
   "datePublished": "2026-12-23",
   "inLanguage": [
@@ -64,7 +64,7 @@
     "https://doi.org/10.5281/zenodo.25530784",
     "https://doi.org/10.5281/zenodo.25530785"
   ],
-  "citeAs": "@dataset{kuzmin2026checksavebench, author = {Kuzmin, Vyacheslav Sergeevich}, title = {checksave-ru-nutrition-bench: Russian Nutrition, Household Units and Food-Logging Evaluation Benchmark}, year = {2026}, version = {1.1.0}, publisher = {Hugging Face}, doi = {10.5281/zenodo.25530784}, url = {https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench}}",
+  "citeAs": "@dataset{kuzmin2026checksavebench, author = {Kuzmin, Vyacheslav Sergeevich}, title = {checksave-ru-nutrition-bench: Russian Nutrition, Household Units and Food-Logging Evaluation Benchmark}, year = {2026}, version = {1.1.1}, publisher = {Hugging Face}, doi = {10.5281/zenodo.25530784}, url = {https://huggingface.co/datasets/slavasayver/checksave-ru-nutrition-bench}}",
   "description": "Validated bilingual (RU/EN) nutrition knowledge base (1,210 foods & dishes), Russian household unit conversions (1,370 rows), and 803 natural-language Russian food-logging evaluation cases with template-disjoint dev/test splits.",
   "rai:dataCollection": "Composite reference nutrition estimates curated for Check Save (MIT) with AI-assisted compilation and programmatic validation (Atwater + TR TS 022/2011). Evaluation split combines template-generated queries over foods_kb and AI-authored curated adversarial cases. Zero human dietitian annotation and zero scraped user diaries/PII.",
   "creator": {

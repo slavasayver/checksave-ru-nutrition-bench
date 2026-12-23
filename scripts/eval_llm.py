@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-checksave-ru-nutrition-bench evaluator (Track A: closed_book, Track B1: kb_rag_bm25, Track B2: kb_rag_oracle).
+checksave-ru-nutrition-bench evaluator (Track A: closed_book, Track B1: kb_rag_tfidf, Track B2: kb_rag_oracle).
+Legacy CLI alias: kb_rag_bm25 maps to kb_rag_tfidf (same char-TF-IDF retriever and scoring).
 
 Offline fixture mode (zero cost, no API):
   python scripts/eval_llm.py --predictions examples/sample_eval_prediction.jsonl --offline --split test --out tmp_eval.json
 
 Online OpenAI-compatible mode (Ollama / OpenRouter free / vLLM):
-  API_KEY=... python scripts/eval_llm.py --mode kb_rag_bm25 --base-url https://openrouter.ai/api/v1 --model qwen/qwen-2.5-7b-instruct:free --split test
+  API_KEY=... python scripts/eval_llm.py --mode kb_rag_tfidf --base-url https://openrouter.ai/api/v1 --model qwen/qwen-2.5-7b-instruct:free --split test
 """
 import argparse, json, math, os, random, re, statistics, sys, urllib.request
 from collections import Counter, defaultdict
@@ -505,7 +506,8 @@ def score_predictions(cases, raw_preds, foods_by_id, mode='closed_book', match_t
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--mode', choices=['closed_book', 'kb_rag_bm25', 'kb_rag_oracle'], default='closed_book')
+    ap.add_argument('--mode', choices=['closed_book', 'kb_rag_tfidf', 'kb_rag_bm25', 'kb_rag_oracle'], default='closed_book',
+                    help='kb_rag_bm25 is a backward-compatible alias for kb_rag_tfidf')
     ap.add_argument('--split', choices=['test', 'dev', 'all'], default='test')
     ap.add_argument('--predictions', default='', help='Offline JSONL fixture with {id, raw_response}')
     ap.add_argument('--offline', action='store_true')
@@ -518,6 +520,8 @@ def main():
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--out', default='eval_results.json')
     args = ap.parse_args()
+    if args.mode == 'kb_rag_bm25':
+        args.mode = 'kb_rag_tfidf'
 
     foods = load_jsonl(os.path.join(DATA, 'foods_kb.jsonl'))
     units = load_jsonl(os.path.join(DATA, 'household_units.jsonl'))
@@ -533,7 +537,7 @@ def main():
     if args.offline or args.predictions:
         for row in load_jsonl(args.predictions):
             raw_preds[row['id']] = row['raw_response']
-        if args.mode == 'kb_rag_bm25':
+        if args.mode == 'kb_rag_tfidf':
             vec, X, _ = build_kb_retriever(foods, units)
             retriever_hits = []
             for c in cases:
@@ -557,7 +561,7 @@ def main():
         for idx, c in enumerate(cases, 1):
             if args.mode == 'closed_book':
                 user_msg = c['query_ru']
-            elif args.mode == 'kb_rag_bm25':
+            elif args.mode == 'kb_rag_tfidf':
                 cands = retrieve_top_k(c['query_ru'], foods, vec, X, args.top_k)
                 if not c['needs_clarification']:
                     cids = {x['id'] for x in cands}
